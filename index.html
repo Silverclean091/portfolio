@@ -1,0 +1,2581 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>은정화 | AI Agent & Backend Developer</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+        <style>
+            :root {
+                --accent: #e8562d;
+                --accent-soft: #fbe9e2;
+                --ink: #1f2733;
+                --ink-soft: #6b7280;
+                --bg: #f4f5f7;
+                --card: #fff;
+                --line: #e6e8ec;
+                --dark: #0c0c0d;
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box
+            }
+
+            html {
+                scroll-behavior: smooth
+            }
+
+            body {
+                font-family: 'Noto Sans KR',sans-serif;
+                background: var(--bg);
+                color: var(--ink);
+                -webkit-font-smoothing: antialiased;
+                overflow-x: hidden
+            }
+
+            body.locked {
+                overflow: hidden
+            }
+
+            .wrap {
+                max-width: 1160px;
+                margin: 0 auto;
+                padding: 0 24px
+            }
+
+            .eyebrow {
+                color: var(--accent);
+                font-weight: 700;
+                letter-spacing: .14em;
+                font-size: 14px;
+                text-align: center;
+                margin-bottom: 14px
+            }
+
+            .section-title {
+                text-align: center;
+                font-size: clamp(28px,4vw,40px);
+                font-weight: 900;
+                letter-spacing: -.02em;
+                margin-bottom: 10px
+            }
+
+            .section-sub {
+                text-align: center;
+                color: var(--ink-soft);
+                font-size: 16px;
+                margin-bottom: 48px
+            }
+
+            section {
+                padding: 100px 0
+            }
+
+            /* nav */
+            nav {
+                position: fixed;
+                top: 22px;
+                left: 50%;
+                transform: translateX(-50%);
+                z-index: 100;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                background: #fff;
+                border-radius: 999px;
+                padding: 10px 22px 10px 18px;
+                box-shadow: 0 10px 30px rgba(20,20,30,.10)
+            }
+
+            .lights {
+                display: flex;
+                gap: 7px;
+                padding-right: 14px;
+                margin-right: 6px;
+                border-right: 1px solid var(--line)
+            }
+
+            .lights span {
+                width: 11px;
+                height: 11px;
+                border-radius: 50%
+            }
+
+            .lights span:nth-child(1) {
+                background: #e8562d
+            }
+
+            .lights span:nth-child(2) {
+                background: #f0a48a
+            }
+
+            .lights span:nth-child(3) {
+                background: #f7ccbd
+            }
+
+            nav a {
+                text-decoration: none;
+                color: var(--ink);
+                font-weight: 700;
+                font-size: 15px;
+                padding: 8px 16px;
+                border-radius: 999px;
+                transition: background .2s,color .2s
+            }
+
+            nav a:hover {
+                color: var(--accent)
+            }
+
+            nav a.active {
+                background: var(--accent);
+                color: #fff
+            }
+
+            @media(max-width: 640px) {
+                nav {
+                    padding:8px 14px 8px 12px;
+                    gap: 2px;
+                    top: 12px
+                }
+
+                nav a {
+                    font-size: 13px;
+                    padding: 6px 10px
+                }
+
+                .lights {
+                    padding-right: 8px;
+                    margin-right: 2px
+                }
+
+                .lights span {
+                    width: 9px;
+                    height: 9px
+                }
+            }
+
+            /* hero */
+            .hero {
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                background: radial-gradient(600px 400px at 12% 12%,rgba(232,86,45,.10),transparent 60%),radial-gradient(500px 400px at 78% 62%,rgba(232,86,45,.08),transparent 60%),#fbfbfc;
+                padding: 120px 24px 60px
+            }
+
+            .hero h1 {
+                font-size: clamp(40px,8vw,84px);
+                font-weight: 900;
+                line-height: 1.12;
+                letter-spacing: -.03em
+            }
+
+            .hero h1 .accent {
+                color: var(--accent)
+            }
+
+            .hero p {
+                color: var(--ink-soft);
+                font-size: clamp(15px,2vw,19px);
+                margin-top: 32px;
+                line-height: 1.7
+            }
+
+            .socials {
+                display: flex;
+                gap: 34px;
+                margin-top: 44px
+            }
+
+            .socials a {
+                color: var(--ink-soft);
+                transition: color .2s,transform .2s
+            }
+
+            .socials a:hover {
+                color: var(--accent);
+                transform: translateY(-3px)
+            }
+
+            .socials svg {
+                width: 28px;
+                height: 28px
+            }
+
+            /* competencies */
+            .comp-grid {
+                display: grid;
+                grid-template-columns: repeat(3,1fr);
+                gap: 34px
+            }
+
+            .comp-card .thumb {
+                height: 230px;
+                border-radius: 16px;
+                overflow: hidden;
+                background: linear-gradient(135deg,#eef1f5,#e4e8ee);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--ink-soft);
+                font-size: 13px;
+                font-weight: 500;
+                margin-bottom: 22px
+            }
+
+            .comp-card .thumb img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+                transition: transform .4s ease
+            }
+
+            .comp-card:hover .thumb img {
+                transform: scale(1.05)
+            }
+
+            .comp-card .thumb.dark {
+                background: linear-gradient(135deg,#1c2430,#2b3444);
+                color: #8b95a5
+            }
+
+            .comp-card h3 {
+                font-size: 22px;
+                font-weight: 700;
+                margin-bottom: 14px
+            }
+
+            .comp-card p {
+                color: var(--ink-soft);
+                font-size: 15px;
+                line-height: 1.75
+            }
+
+            /* tech */
+            .filters {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                justify-content: center;
+                margin-bottom: 46px
+            }
+
+            .filters button {
+                background: #fff;
+                border: 1px solid var(--line);
+                padding: 11px 24px;
+                border-radius: 999px;
+                font-family: inherit;
+                font-weight: 500;
+                font-size: 15px;
+                color: var(--ink);
+                cursor: pointer;
+                transition: all .18s
+            }
+
+            .filters button:hover {
+                border-color: var(--accent);
+                color: var(--accent)
+            }
+
+            .filters button.on {
+                background: var(--accent);
+                border-color: var(--accent);
+                color: #fff
+            }
+
+            .tech-grid {
+                display: grid;
+                grid-template-columns: repeat(6,1fr);
+                gap: 22px
+            }
+
+            .tech-card {
+                background: #fff;
+                border-radius: 16px;
+                aspect-ratio: 1/1;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 14px;
+                box-shadow: 0 4px 18px rgba(20,20,30,.04);
+                transition: transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,background .35s ease,opacity .35s ease,filter .35s ease
+            }
+
+            .tech-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 12px 28px rgba(20,20,30,.10)
+            }
+
+            .tech-card.active-pick {
+                transform: translateY(-8px);
+                box-shadow: 0 20px 42px rgba(232,86,45,.22),0 6px 16px rgba(20,20,30,.10);
+                opacity: 1
+            }
+
+            .tech-card.dimmed {
+                transform: translateY(12px) scale(.95);
+                opacity: 1;
+                background: #1c1f26;
+                box-shadow: 0 16px 30px rgba(0,0,0,.35),0 4px 10px rgba(0,0,0,.25)
+            }
+
+            .tech-card.dimmed .ic {
+                filter: brightness(.4) contrast(.9)
+            }
+
+            .tech-card.dimmed span {
+                color: #4b515e
+            }
+
+            .tech-card.dimmed:hover {
+                transform: translateY(12px) scale(.95)
+            }
+
+            .tech-card .ic {
+                width: 48px;
+                height: 48px;
+                display: flex;
+                align-items: center;
+                justify-content: center
+            }
+
+            .tech-card .ic svg {
+                display: block
+            }
+
+            .tech-card span {
+                font-size: 14px;
+                font-weight: 500
+            }
+
+            @media(max-width: 900px) {
+                .tech-grid {
+                    grid-template-columns:repeat(3,1fr)
+                }
+            }
+
+            @media(max-width: 520px) {
+                .tech-grid {
+                    grid-template-columns:repeat(2,1fr)
+                }
+            }
+
+            /* timeline */
+            .timeline {
+                position: relative;
+                max-width: 900px;
+                margin: 0 auto;
+                padding-left: 60px
+            }
+
+            .timeline::before {
+                content: '';
+                position: absolute;
+                left: 14px;
+                top: 8px;
+                bottom: 8px;
+                width: 2px;
+                background: var(--line)
+            }
+
+            .tl-item {
+                position: relative;
+                margin-bottom: 56px
+            }
+
+            .tl-item::before {
+                content: '';
+                position: absolute;
+                left: -53px;
+                top: 4px;
+                width: 16px;
+                height: 16px;
+                border-radius: 50%;
+                background: #fff;
+                border: 3px solid var(--accent)
+            }
+
+            .tl-head {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                flex-wrap: wrap;
+                margin-bottom: 10px
+            }
+
+            .tl-date {
+                background: var(--accent-soft);
+                color: var(--accent);
+                font-weight: 700;
+                font-size: 13px;
+                padding: 4px 12px;
+                border-radius: 999px
+            }
+
+            .tl-org {
+                font-size: 20px;
+                font-weight: 700
+            }
+
+            .tl-role {
+                font-weight: 500;
+                margin-bottom: 8px
+            }
+
+            .tl-desc {
+                color: var(--ink-soft);
+                font-size: 15px;
+                line-height: 1.7;
+                margin-bottom: 14px
+            }
+
+            .award-topic {
+                color: var(--ink-soft);
+                font-size: 14px;
+                font-weight: 600;
+                line-height: 1.6;
+                margin-bottom: 6px
+            }
+
+            .tl-list {
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: 8px
+            }
+
+            .tl-list li {
+                position: relative;
+                padding-left: 18px;
+                color: var(--ink-soft);
+                font-size: 15px;
+                line-height: 1.6
+            }
+
+            .tl-list li::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 9px;
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: #c3c8d0
+            }
+
+            /* projects */
+            .proj-grid {
+                display: grid;
+                grid-template-columns: repeat(3,1fr);
+                gap: 28px
+            }
+
+            .proj-card {
+                background: #fff;
+                border-radius: 20px;
+                padding: 28px;
+                box-shadow: 0 4px 20px rgba(20,20,30,.05);
+                transition: transform .18s,box-shadow .18s;
+                cursor: pointer;
+                display: flex;
+                flex-direction: column
+            }
+
+            .proj-card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 16px 36px rgba(20,20,30,.12)
+            }
+
+            .proj-top {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                margin-bottom: 24px
+            }
+
+            .proj-icon {
+                width: 56px;
+                height: 56px;
+                border-radius: 16px;
+                background: var(--accent-soft);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 24px;
+                overflow: hidden
+            }
+
+            .proj-icon:has(.proj-logo-img) {
+                background: #fff;
+                box-shadow: inset 0 0 0 1px var(--line)
+            }
+
+            .proj-logo-img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                padding: 6px
+            }
+
+            .proj-badge {
+                background: #fbeecb;
+                color: #d29a12;
+                font-weight: 700;
+                font-size: 13px;
+                padding: 5px 11px;
+                border-radius: 999px;
+                display: flex;
+                align-items: center;
+                gap: 4px
+            }
+
+            .proj-card h3 {
+                font-size: 21px;
+                font-weight: 700;
+                margin-bottom: 10px
+            }
+
+            .proj-card .tagline {
+                color: var(--accent);
+                font-weight: 500;
+                font-size: 14px;
+                margin-bottom: 16px
+            }
+
+            .proj-card .body {
+                color: var(--ink-soft);
+                font-size: 14px;
+                line-height: 1.7;
+                margin-bottom: 22px;
+                flex: 1
+            }
+
+            .proj-stack {
+                display: flex;
+                gap: 8px;
+                align-items: center;
+                flex-wrap: wrap
+            }
+
+            .proj-stack .chip {
+                width: 34px;
+                height: 34px;
+                border-radius: 9px;
+                background: #f4f5f7;
+                display: flex;
+                align-items: center;
+                justify-content: center
+            }
+
+            .proj-stack .chip svg {
+                display: block
+            }
+
+            .proj-stack .more {
+                color: var(--ink-soft);
+                font-size: 13px;
+                font-weight: 600
+            }
+
+            .ic-fallback {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 7px;
+                background: var(--accent-soft);
+                color: var(--accent);
+                font-weight: 700
+            }
+
+            @media(max-width: 900px) {
+                .comp-grid,.proj-grid {
+                    grid-template-columns:1fr
+                }
+            }
+
+            /* certificates */
+            .subhead {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                max-width: 900px;
+                margin: 0 auto 34px;
+                font-size: 24px;
+                font-weight: 700
+            }
+
+            .subhead .badge {
+                width: 40px;
+                height: 40px;
+                border-radius: 12px;
+                background: var(--accent-soft);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 20px
+            }
+
+            .cert-timeline {
+                position: relative;
+                max-width: 900px;
+                margin: 0 auto 40px;
+                padding-left: 60px
+            }
+
+            .cert-timeline::before {
+                content: '';
+                position: absolute;
+                left: 14px;
+                top: 8px;
+                bottom: 8px;
+                width: 2px;
+                background: var(--line)
+            }
+
+            .cert-item {
+                position: relative;
+                margin-bottom: 40px
+            }
+
+            .cert-item::before {
+                content: '';
+                position: absolute;
+                left: -52px;
+                top: 2px;
+                width: 14px;
+                height: 14px;
+                border-radius: 50%;
+                background: #fff;
+                border: 3px solid #b9c0ca
+            }
+
+            .cert-head {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                margin-bottom: 6px
+            }
+
+            .cert-date {
+                background: #eef0f3;
+                color: var(--ink-soft);
+                font-weight: 700;
+                font-size: 13px;
+                padding: 4px 12px;
+                border-radius: 8px
+            }
+
+            .cert-name {
+                font-size: 19px;
+                font-weight: 700
+            }
+
+            .cert-org {
+                color: var(--ink-soft);
+                font-size: 14px
+            }
+
+            /* education */
+            .edu-row {
+                display: grid;
+                grid-template-columns: 230px 1fr;
+                gap: 30px;
+                max-width: 900px;
+                margin: 0 auto 50px
+            }
+
+            .edu-when {
+                color: var(--ink-soft)
+            }
+
+            .edu-when .date {
+                font-weight: 700;
+                color: var(--ink);
+                display: block;
+                margin-bottom: 4px
+            }
+
+            .edu-when .tag {
+                font-size: 13px
+            }
+
+            .edu-body h3 {
+                font-size: 20px;
+                font-weight: 700;
+                margin-bottom: 6px
+            }
+
+            .edu-body .major {
+                color: var(--ink-soft);
+                margin-bottom: 14px
+            }
+
+            .edu-body ul {
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: 8px
+            }
+
+            .edu-body li {
+                position: relative;
+                padding-left: 18px;
+                color: var(--ink-soft);
+                font-size: 15px
+            }
+
+            .edu-body li::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 9px;
+                width: 5px;
+                height: 5px;
+                border-radius: 50%;
+                background: #c3c8d0
+            }
+
+            @media(max-width: 640px) {
+                .edu-row {
+                    grid-template-columns:1fr;
+                    gap: 10px
+                }
+            }
+
+            /* contact */
+            .contact {
+                background: var(--dark);
+                color: #fff;
+                text-align: center;
+                padding: 110px 24px 40px
+            }
+
+            .contact .eyebrow {
+                color: var(--accent)
+            }
+
+            .contact h2 {
+                font-size: clamp(30px,5vw,44px);
+                font-weight: 900;
+                margin-bottom: 24px;
+                letter-spacing: -.02em
+            }
+
+            .contact p {
+                color: #9aa0ab;
+                line-height: 1.8;
+                font-size: 16px;
+                margin-bottom: 44px
+            }
+
+            .contact-methods {
+                display: flex;
+                gap: 56px;
+                justify-content: center;
+                flex-wrap: wrap;
+                margin-bottom: 52px
+            }
+
+            .cm {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                font-size: 17px
+            }
+
+            .cm .cm-ic {
+                width: 52px;
+                height: 52px;
+                border-radius: 50%;
+                background: #1c1c1e;
+                display: flex;
+                align-items: center;
+                justify-content: center
+            }
+
+            .cm svg {
+                width: 22px;
+                height: 22px;
+                color: #fff
+            }
+
+            .contact-socials {
+                display: flex;
+                gap: 20px;
+                justify-content: center;
+                margin-bottom: 56px
+            }
+
+            .contact-socials a {
+                width: 52px;
+                height: 52px;
+                border-radius: 50%;
+                background: #1c1c1e;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #9aa0ab;
+                transition: color .2s,background .2s
+            }
+
+            .contact-socials a:hover {
+                color: #fff;
+                background: #2a2a2c
+            }
+
+            .contact-socials svg {
+                width: 24px;
+                height: 24px
+            }
+
+            .copyright {
+                border-top: 1px solid #232326;
+                padding-top: 32px;
+                color: #6b7078;
+                font-size: 14px
+            }
+
+            /* reveal */
+            .reveal {
+                opacity: 0;
+                transform: translateY(24px);
+                transition: opacity .6s ease,transform .6s ease
+            }
+
+            .reveal.in {
+                opacity: 1;
+                transform: none
+            }
+
+            /* ---------- MODAL ---------- */
+            .modal-overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 200;
+                background: rgba(20,22,28,.55);
+                display: flex;
+                align-items: flex-start;
+                justify-content: center;
+                padding: 56px 20px;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity .25s
+            }
+
+            .modal-overlay.open {
+                opacity: 1;
+                pointer-events: auto
+            }
+
+            .modal {
+                background: #fff;
+                border-radius: 22px;
+                width: 100%;
+                max-width: 920px;
+                max-height: calc(100vh - 112px);
+                overflow-y: auto;
+                padding: 44px 48px;
+                transform: translateY(18px) scale(.98);
+                transition: transform .25s;
+                box-shadow: 0 30px 80px rgba(0,0,0,.3)
+            }
+
+            .modal-overlay.open .modal {
+                transform: none
+            }
+
+            .modal-close {
+                position: absolute;
+                top: 16px;
+                right: 20px;
+                width: 40px;
+                height: 40px;
+                border: none;
+                background: transparent;
+                color: var(--ink-soft);
+                font-size: 26px;
+                cursor: pointer;
+                border-radius: 10px;
+                line-height: 1;
+                transition: background .15s,color .15s
+            }
+
+            .modal-close:hover {
+                background: #f1f2f5;
+                color: var(--ink)
+            }
+
+            .modal {
+                position: relative
+            }
+
+            .m-icon {
+                width: 72px;
+                height: 72px;
+                border-radius: 18px;
+                background: var(--accent-soft);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 34px;
+                margin-bottom: 22px;
+                overflow: hidden
+            }
+
+            .m-icon:has(.proj-logo-img) {
+                background: #fff;
+                box-shadow: inset 0 0 0 1px var(--line)
+            }
+
+            .m-titlerow {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                flex-wrap: wrap;
+                margin-bottom: 6px
+            }
+
+            .m-title {
+                font-size: 34px;
+                font-weight: 900;
+                letter-spacing: -.02em
+            }
+
+            .m-taglinerow {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                margin-bottom: 34px
+            }
+
+            .m-tagline {
+                font-size: 17px;
+                color: var(--ink-soft);
+                font-weight: 500
+            }
+
+            .m-link {
+                color: var(--ink-soft);
+                display: flex;
+                align-items: center
+            }
+
+            .m-link:hover {
+                color: var(--accent)
+            }
+
+            .m-link svg {
+                width: 20px;
+                height: 20px
+            }
+
+            .m-meta {
+                display: flex;
+                gap: 70px;
+                flex-wrap: wrap;
+                margin-bottom: 32px
+            }
+
+            .m-meta .label {
+                color: var(--ink-soft);
+                font-size: 14px;
+                font-weight: 500;
+                margin-bottom: 8px
+            }
+
+            .m-meta .val {
+                font-size: 17px;
+                font-weight: 700
+            }
+
+            .m-block-label {
+                color: var(--ink-soft);
+                font-size: 14px;
+                font-weight: 500;
+                margin-bottom: 12px
+            }
+
+            .m-summary {
+                font-size: 16px;
+                line-height: 1.75;
+                font-weight: 500;
+                margin-bottom: 30px
+            }
+
+            /* Tighter spacing between summary paragraphs only. */
+            .m-summary .m-tight-break {
+                display: block;
+                height: 8px
+            }
+
+            .m-role {
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                margin-bottom: 30px
+            }
+
+            .m-role li {
+                position: relative;
+                padding-left: 22px;
+                font-size: 15px;
+                line-height: 1.6;
+                color: #3a4250
+            }
+
+            .m-role li::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 8px;
+                width: 8px;
+                height: 8px;
+                border-radius: 3px;
+                background: var(--accent)
+            }
+
+            .m-stack {
+                display: flex;
+                gap: 10px;
+                flex-wrap: wrap;
+                margin-bottom: 8px
+            }
+
+            .m-stack .chip {
+                height: 40px;
+                padding: 0 14px;
+                border-radius: 12px;
+                background: #f6f7f9;
+                border: 1px solid var(--line);
+                display: flex;
+                align-items: center;
+                gap: 8px
+            }
+
+            .m-stack .chip svg {
+                display: block;
+                flex-shrink: 0
+            }
+
+            .m-stack .chip em {
+                font-style: normal;
+                font-size: 13px;
+                font-weight: 600;
+                color: var(--ink)
+            }
+
+            .m-divider {
+                height: 1px;
+                background: var(--line);
+                margin: 36px 0
+            }
+
+            .m-section-title {
+                font-size: 24px;
+                font-weight: 700;
+                margin-bottom: 18px
+            }
+
+            .m-overview p {
+                font-size: 16px;
+                line-height: 1.85;
+                color: #3a4250;
+                margin-bottom: 8px
+            }
+
+            /* Only the career-exploration overview is presented as bullets. */
+            .m-overview .m-overview-list {
+                list-style: disc;
+                padding-left: 23px;
+                margin: 0 0 8px
+            }
+            .m-overview .m-overview-list li {
+                font-size: 16px;
+                line-height: 1.85;
+                color: #3a4250;
+                padding-left: 2px;
+                margin-bottom: 6px
+            }
+
+            .m-details {
+                counter-reset: d;
+                list-style: none
+            }
+
+            .m-detail {
+                display: flex;
+                gap: 16px;
+                margin-bottom: 26px
+            }
+
+            .m-detail .num {
+                counter-increment: d;
+                color: var(--ink-soft);
+                font-weight: 700;
+                font-size: 18px;
+                min-width: 20px
+            }
+
+            .m-detail .num::before {
+                content: counter(d) "."
+            }
+
+            .m-detail h4 {
+                font-size: 18px;
+                font-weight: 700;
+                margin-bottom: 12px
+            }
+
+            .m-detail ul {
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: 8px
+            }
+
+            .m-detail li {
+                position: relative;
+                padding-left: 18px;
+                color: var(--ink-soft);
+                font-size: 15px;
+                line-height: 1.65
+            }
+
+            .m-detail li::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 9px;
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: #c3c8d0
+            }
+
+            .m-arch {
+                margin: 30px 0
+            }
+
+            .m-arch img {
+                width: 100%;
+                border-radius: 14px;
+                border: 1px solid var(--line);
+                cursor: zoom-in;
+                transition: opacity .15s
+            }
+
+            .m-arch img:hover {
+                opacity: .92
+            }
+
+            .arch-lightbox {
+                position: fixed;
+                inset: 0;
+                z-index: 300;
+                background: rgba(10,12,16,.9);
+                display: none;
+                align-items: center;
+                justify-content: center;
+                padding: 32px;
+                cursor: zoom-out
+            }
+
+            .arch-lightbox.open {
+                display: flex
+            }
+
+            .arch-lightbox img {
+                max-width: 100%;
+                max-height: 100%;
+                border-radius: 10px;
+                box-shadow: 0 20px 60px rgba(0,0,0,.5)
+            }
+
+            .m-awards-title {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                color: #d29a12;
+                font-weight: 700;
+                letter-spacing: .06em;
+                font-size: 15px;
+                margin-bottom: 16px
+            }
+
+            .m-awards-title svg {
+                width: 20px;
+                height: 20px;
+                flex-shrink: 0
+            }
+
+            .m-awards {
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: 12px
+            }
+
+            .m-awards li {
+                position: relative;
+                padding-left: 20px;
+                font-weight: 500
+            }
+
+            .m-awards li::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 9px;
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                background: #e6b53d
+            }
+
+            @media(max-width: 640px) {
+                .modal {
+                    padding:32px 22px
+                }
+
+                .m-title {
+                    font-size: 26px
+                }
+
+                .m-meta {
+                    gap: 32px
+                }
+            }
+
+            @media(prefers-reduced-motion:reduce) {
+                html {
+                    scroll-behavior: auto
+                }
+
+                .reveal {
+                    opacity: 1;
+                    transform: none;
+                    transition: none
+                }
+
+                .modal,.modal-overlay {
+                    transition: none
+                }
+
+                .tech-card {
+                    transition: opacity .2s ease
+                }
+
+                .tech-card.active-pick,.tech-card.dimmed {
+                    transform: none
+                }
+            }
+
+            /* Six-section navigation: keep the original pill while fitting on phones. */
+            @media (max-width: 640px) {
+                nav { max-width: calc(100vw - 18px); width: max-content; padding: 8px 10px; gap: 1px; }
+                nav .lights { display: none; }
+                nav a { font-size: 12px; padding: 7px 8px; white-space: nowrap; }
+            }
+            @media (max-width: 360px) {
+                nav a { font-size: 11px; padding: 7px 6px; }
+            }
+            /* Brand marks have the same dimensions as the original inline SVGs. */
+            .brand-logo { display:block; width:100%; height:100%; object-fit:contain; }
+            .brand-logo-fallback { display:flex; align-items:center; justify-content:center;
+                width:100%; height:100%; font-size:14px; font-weight:900;
+                border-radius:9px; letter-spacing:-.04em; }
+            .tech-card .ic { flex-shrink:0; }
+        
+        .proj-badge.award-jump { text-decoration:none; cursor:pointer; }
+        .proj-badge.award-jump:hover { filter:brightness(.95); }
+        .award-detail-link { color:inherit; text-underline-offset:3px; text-decoration:underline; text-decoration-color:#d2a039; }
+        .award-detail-link:hover { color:var(--accent); }
+        #award-lg-moodon, #award-thincook { scroll-margin-top:110px; }
+    </style>
+    </head>
+    <body>
+        <nav id="nav">
+            <div class="lights">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <a href="#tech">기술</a>
+            <a href="#career">경력</a>
+            <a href="#experience">경험</a>
+            <a href="#projects">프로젝트</a>
+            <a href="#awards">수상</a>
+            <a href="#education">교육</a>
+        </nav>
+        <header class="hero" id="top">
+            <h1 id="heroTitle"></h1>
+            <p id="heroSub"></p>
+            <div class="socials" id="heroSocials"></div>
+        </header>
+        <section id="competencies">
+            <div class="wrap">
+                <p class="eyebrow reveal" id="compEyebrow"></p>
+                <h2 class="section-title reveal" id="compTitle"></h2>
+                <div style="height:36px"></div>
+                <div class="comp-grid" id="compGrid"></div>
+            </div>
+        </section>
+        <section id="tech">
+            <div class="wrap">
+                <p class="eyebrow reveal">TECH STACK</p>
+                <h2 class="section-title reveal">기술 스택</h2>
+                <div style="height:36px"></div>
+                <div class="filters reveal" id="techFilters"></div>
+                <div class="tech-grid" id="techGrid"></div>
+            </div>
+        </section>
+        <section id="career">
+            <div class="wrap">
+                <p class="eyebrow reveal">CAREER</p>
+                <h2 class="section-title reveal">경력</h2>
+                <div style="height:50px"></div>
+                <div class="timeline" id="careerTimeline"></div>
+            </div>
+        </section>
+        <section id="experience">
+            <div class="wrap">
+                <p class="eyebrow reveal">EXPERIENCE</p>
+                <h2 class="section-title reveal">경험</h2>
+                <div style="height:50px"></div>
+                <div class="timeline" id="expTimeline"></div>
+            </div>
+        </section>
+        <section id="projects">
+            <div class="wrap">
+                <p class="eyebrow reveal">PROJECTS</p>
+                <h2 class="section-title reveal">프로젝트 경험</h2>
+                <p class="section-sub reveal">주요 프로젝트의 세부 사항을 확인해보세요</p>
+                <div class="proj-grid" id="projGrid"></div>
+            </div>
+        </section>
+        <section id="awards">
+            <div class="wrap">
+                <p class="eyebrow reveal">AWARDS &amp; CERTIFICATES</p>
+                <h2 class="section-title reveal">수상 및 자격증</h2>
+                <div style="height:56px"></div>
+                <div class="subhead reveal">
+                    <span class="badge">🏆</span>
+                    Awards
+                </div>
+                <div class="timeline" id="awardTimeline"></div>
+                <div style="height:40px"></div>
+                <div class="subhead reveal">
+                    <span class="badge">🎖️</span>
+                    Certificates
+                </div>
+                <div class="cert-timeline" id="certTimeline"></div>
+            </div>
+        </section>
+        <section id="education">
+            <div class="wrap">
+                <p class="eyebrow reveal">EDUCATION</p>
+                <h2 class="section-title reveal">교육</h2>
+                <div style="height:56px"></div>
+                <div id="eduList"></div>
+            </div>
+        </section>
+        <footer class="contact" id="contact">
+            <p class="eyebrow">CONTACT</p>
+            <h2>읽어주셔서 감사합니다.</h2>
+            <p>
+                새로운 도전을 두려워하지 않고, 끊임없이 배우며 성장하는 개발자가 되겠습니다.<br>궁금한 점이 있으시다면 언제든 연락주세요.
+            </p>
+            <div class="contact-methods" id="contactMethods"></div>
+            <div class="contact-socials" id="contactSocials"></div>
+            <div class="copyright" id="copyright"></div>
+        </footer>
+        <!-- MODAL -->
+        <div class="modal-overlay" id="modalOverlay">
+            <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+                <button class="modal-close" id="modalClose" aria-label="닫기">&times;</button>
+                <div id="modalBody"></div>
+            </div>
+        </div>
+        <!-- architecture lightbox -->
+        <div class="arch-lightbox" id="archLightbox">
+            <img id="archLightboxImg" src="" alt="">
+        </div>
+        <!-- inline data fallback (used when opened via file://) -->
+        <script id="portfolio-data" type="application/json">
+{
+    "profile": {
+        "name": "은정화",
+        "role": "AI Agent & Backend Developer",
+        "heroLines": [
+            "안녕하세요,",
+            "AI Agent 개발자",
+            "은정화입니다."
+        ],
+        "heroSub": [
+            "요구사항을 AI Agent의 실행 흐름으로 구조화하고,",
+            "데이터·백엔드·LLM을 연결해 실제 서비스로 구현합니다."
+        ],
+        "email": "wjdghkdidi@naver.com",
+        "phone": "010-4478-4615",
+        "github": "https://github.com/Silverclean091",
+        "linkedin": ""
+    },
+    "competencies": {
+        "eyebrow": "CORE COMPETENCIES",
+        "title": "요구사항을 구조화하고, 실행 가능한 AI 서비스로 연결합니다.",
+        "items": [
+            {
+                "theme": "light",
+                "title": "AI Agent 기획 및 요구사항 구조화",
+                "desc": "공공기관 실무진의 요구사항을 분석해 설문·진단 데이터 스키마와 AI Agent 대화 흐름을 설계했습니다. 사용자 피드백을 반영해 프로토타입을 개선하고, 교육 실습 템플릿과 프롬프트를 제작했습니다.",
+                "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMjMwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZjNlZSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZTBkMyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjIzMCIgZmlsbD0idXJsKCNhKSIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNlODU2MmQiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8cG9seWxpbmUgcG9pbnRzPSI0MCwxNzAgOTAsMTIwIDEzMCwxNDAgMTc1LDgwIDIyMCwxMTAgMjY1LDU1IDMyMCw5MCAzNjAsNTAiIG9wYWNpdHk9Ii45Ii8+CjwvZz4KPGcgZmlsbD0iI2U4NTYyZCIgb3BhY2l0eT0iLjg1Ij48Y2lyY2xlIGN4PSI5MCIgY3k9IjEyMCIgcj0iNCIvPjxjaXJjbGUgY3g9IjE3NSIgY3k9IjgwIiByPSI0Ii8+PGNpcmNsZSBjeD0iMjY1IiBjeT0iNTUiIHI9IjQiLz48Y2lyY2xlIGN4PSIzNjAiIGN5PSI1MCIgcj0iNCIvPjwvZz4KPGcgZmlsbD0iI2Y2YTQ4OCIgb3BhY2l0eT0iLjU1Ij48cmVjdCB4PSI0NSIgeT0iMTUwIiB3aWR0aD0iMjAiIGhlaWdodD0iNDUiIHJ4PSIzIi8+PHJlY3QgeD0iOTAiIHk9IjEzMCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjY1IiByeD0iMyIvPjxyZWN0IHg9IjEzNSIgeT0iMTYwIiB3aWR0aD0iMjAiIGhlaWdodD0iMzUiIHJ4PSIzIi8+PHJlY3QgeD0iMTgwIiB5PSIxMTUiIHdpZHRoPSIyMCIgaGVpZ2h0PSI4MCIgcng9IjMiLz48cmVjdCB4PSIyMjUiIHk9IjE0MCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjU1IiByeD0iMyIvPjxyZWN0IHg9IjI3MCIgeT0iMTAwIiB3aWR0aD0iMjAiIGhlaWdodD0iOTUiIHJ4PSIzIi8+PHJlY3QgeD0iMzE1IiB5PSIxMjUiIHdpZHRoPSIyMCIgaGVpZ2h0PSI3MCIgcng9IjMiLz48L2c+CjxjaXJjbGUgY3g9IjMzMCIgY3k9IjU1IiByPSIyOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTg1NjJkIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1kYXNoYXJyYXk9IjEzMCA0NCIgb3BhY2l0eT0iLjciLz4KPC9zdmc+"
+            },
+            {
+                "theme": "dark",
+                "title": "RAG · LangGraph 기반 워크플로우",
+                "desc": "전문가 암묵지 기반 Persona Twin 프로젝트에서 RAG Agent 구조·코드를 검토하고 성능 평가 및 보조 Agent 설계·개발에 참여했습니다. 스키마 변경에 따른 결측치 필드 보완을 위한 반복 인터뷰·Teach-back 흐름을 다뤘습니다.",
+                "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMjMwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMjMwIiBmaWxsPSIjMTYxZDI5Ii8+CjxnIHN0cm9rZT0iI2U4NTYyZCIgc3Ryb2tlLXdpZHRoPSIxLjUiIG9wYWNpdHk9Ii41IiBmaWxsPSJub25lIj4KPHBhdGggZD0iTTYwIDYwaDgwdjQwaDYwIi8+PHBhdGggZD0iTTYwIDEyMGg0MHY1MGgxMDAiLz48cGF0aCBkPSJNMjAwIDEwMGg3MHY3MGg3MCIvPjxwYXRoIGQ9Ik0xNDAgNjB2NjAiLz48cGF0aCBkPSJNMjcwIDEwMFY0MGg3MCIvPgo8L2c+CjxnIGZpbGw9IiNlODU2MmQiPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjUiLz48Y2lyY2xlIGN4PSIxNDAiIGN5PSIxMDAiIHI9IjUiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjUiLz48Y2lyY2xlIGN4PSIyNzAiIGN5PSIxNzAiIHI9IjUiLz48Y2lyY2xlIGN4PSIzNDAiIGN5PSIxNzAiIHI9IjUiLz48Y2lyY2xlIGN4PSIzNDAiIGN5PSI0MCIgcj0iNSIvPjwvZz4KPGcgZmlsbD0iI2ZmN2E0ZCIgb3BhY2l0eT0iLjg1Ij48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjE0IiBvcGFjaXR5PSIuMjUiLz48L2c+CjxyZWN0IHg9IjE3MCIgeT0iODIiIHdpZHRoPSI2MCIgaGVpZ2h0PSIzNiIgcng9IjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmOWE3MyIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjIwMCIgeT0iMTA1IiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjE2IiBmaWxsPSIjZmY5YTczIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5BSTwvdGV4dD4KPGcgZmlsbD0iIzNhNDY1OCI+PGNpcmNsZSBjeD0iMTAwIiBjeT0iMTgwIiByPSIzIi8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iMTcwIiByPSIzIi8+PGNpcmNsZSBjeD0iMzAwIiBjeT0iNzAiIHI9IjMiLz48Y2lyY2xlIGN4PSIzMzAiIGN5PSIxMTAiIHI9IjMiLz48L2c+Cjwvc3ZnPg=="
+            },
+            {
+                "theme": "light",
+                "title": "데이터 분석과 백엔드 구현",
+                "desc": "고객 데이터 정제·클러스터링 결과를 서비스 설계로 연결하고, Spring Boot REST API와 AWS 배포를 수행했습니다. 약 9만 건의 텍스트 분석 과정에서는 전처리 파이프라인을 재설계해 노이즈를 약 75% 줄였습니다.",
+                "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMjMwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYiIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2VlZjFmNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2UyZTdlZSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjIzMCIgZmlsbD0idXJsKCNiKSIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNTAsNDUpIj4KPGVsbGlwc2UgY3g9IjUwIiBjeT0iMTgiIHJ4PSI1MCIgcnk9IjE4IiBmaWxsPSIjZTg1NjJkIiBvcGFjaXR5PSIuOSIvPgo8cGF0aCBkPSJNMCAxOHY0MGMwIDEwIDIyIDE4IDUwIDE4czUwLTggNTAtMThWMTgiIGZpbGw9IiNmNmE0ODgiIG9wYWNpdHk9Ii44NSIvPgo8ZWxsaXBzZSBjeD0iNTAiIGN5PSI1OCIgcng9IjUwIiByeT0iMTgiIGZpbGw9IiNlODU2MmQiIG9wYWNpdHk9Ii41NSIvPgo8cGF0aCBkPSJNMCA1OHY0MGMwIDEwIDIyIDE4IDUwIDE4czUwLTggNTAtMThWNTgiIGZpbGw9IiNmNmE0ODgiIG9wYWNpdHk9Ii43Ii8+CjxlbGxpcHNlIGN4PSI1MCIgY3k9Ijk4IiByeD0iNTAiIHJ5PSIxOCIgZmlsbD0iI2U4NTYyZCIgb3BhY2l0eT0iLjQiLz4KPC9nPgo8ZyBzdHJva2U9IiNlODU2MmQiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjUiIGZpbGw9Im5vbmUiPjxjaXJjbGUgY3g9IjcwIiBjeT0iMTgwIiByPSIxNiIvPjxwYXRoIGQ9Ik04MiAxOTJsMTYgMTYiIHN0cm9rZS13aWR0aD0iMyIvPjwvZz4KPGcgZmlsbD0iI2M5ZDBkYSI+PHJlY3QgeD0iMjUwIiB5PSIxNzAiIHdpZHRoPSI5MCIgaGVpZ2h0PSI4IiByeD0iNCIvPjxyZWN0IHg9IjI1MCIgeT0iMTg4IiB3aWR0aD0iNjAiIGhlaWdodD0iOCIgcng9IjQiLz48L2c+Cjwvc3ZnPg=="
+            }
+        ]
+    },
+    "tech": [
+        {
+            "name": "OpenAI",
+            "cat": "ai"
+        },
+        {
+            "name": "LangChain",
+            "cat": "ai"
+        },
+        {
+            "name": "LangGraph",
+            "cat": "ai"
+        },
+        {
+            "name": "RAG",
+            "cat": "ai"
+        },
+        {
+            "name": "Python",
+            "cat": "backend"
+        },
+        {
+            "name": "Java",
+            "cat": "backend"
+        },
+        {
+            "name": "Spring Boot",
+            "cat": "backend"
+        },
+        {
+            "name": "FastAPI",
+            "cat": "backend"
+        },
+        {
+            "name": "PostgreSQL",
+            "cat": "database"
+        },
+        {
+            "name": "MySQL",
+            "cat": "database"
+        },
+        {
+            "name": "Supabase",
+            "cat": "database"
+        },
+        {
+            "name": "Pandas",
+            "cat": "database"
+        },
+        {
+            "name": "AWS",
+            "cat": "infra"
+        },
+        {
+            "name": "Docker",
+            "cat": "infra"
+        },
+        {
+            "name": "Git",
+            "cat": "infra"
+        },
+        {
+            "name": "GitHub Actions",
+            "cat": "infra"
+        },
+        {
+            "name": "Figma",
+            "cat": "infra"
+        }
+    ],
+    "experience": [
+        {
+            "date": "2025.09.22 ~ 2026.03.30",
+            "org": "LG전자 DX School 4기",
+            "role": "LG전자·한국표준협회·Lab4DX | AI·데이터 / 백엔드 개발 교육생 (992시간)",
+            "desc": "LG전자 DX School 4기에서 데이터 분석·AI·웹 서비스 개발 교육과 실전 팀 프로젝트를 수행했습니다.",
+            "points": [
+                "Python·SQL·머신러닝을 통한 데이터 수집·분석, Spring Boot 웹 서비스 개발 992시간 교육 이수",
+                "2개 프로젝트에서 팀장으로 고객 데이터 분석, 서비스 기획, 백엔드 API 구현, 배포 및 최종 발표 과정 주도",
+                "BX·CX·DX 프로젝트에서 우수상 총 3회 수상, 교육과정 성적 상위 10% 우수수료생 선정"
+            ]
+        },
+        {
+            "date": "2022.03 ~ 2025.08",
+            "org": "i-Keeper",
+            "role": "대구가톨릭대학교 | 교내 정보보호·개발 학술동아리 · 장비부장/부회장",
+            "desc": "i-Keeper 학술동아리에서 개발 학습·멘토링 활동과 동아리 운영을 병행했습니다.",
+            "points": [
+                "신입 부원 대상 CS 기초 학습 및 Notion 활용 멘토링 진행",
+                "개발 기술·경험 공유를 위한 세미나 활동 주도, 교내 웹서비스 및 학기별 팀 프로젝트 참여",
+                "동아리 내 개발 장비 및 실습 환경 관리, 동아리 운영 및 부원 간 협업·활동 진행 지원"
+            ]
+        },
+        {
+            "date": "2022.08 ~ 2023.08",
+            "org": "쏙쏙캠프",
+            "role": "교육부·한국과학창의재단 | 대학생 교육기부 프로그램 · 팀장",
+            "desc": "쏙쏙캠프에서 초·중학생 대상 SW 교육 콘텐츠 기획과 프로그램 운영을 맡았습니다.",
+            "points": [
+                "초·중학생 눈높이에 맞춘 알고리즘·App Inventor 실습 교육 콘텐츠 기획, 직접 SW 멘토로 참여해 학습 지원",
+                "팀장으로 교육 일정·예산을 계획, 팀원별 담당 역할 조율, 준비부터 현장 실습까지 교육 프로그램 운영",
+                "교육기관 및 외부 관계자 일정·활동 조율, 운영 절차 및 활동 결과 문서화를 통한 인수인계 시스템 구축"
+            ]
+        },
+        {
+            "date": "2023.12 ~ 2024.01",
+            "org": "2023 SW Winter (UNLV)",
+            "role": "SW장학재단 | 미국 UNLV AI·머신러닝 해외교육 프로그램",
+            "desc": "2023 SW Winter 해외교육 과정으로 미국 UNLV 교육과 CES 2024 참관에 참여했습니다.",
+            "points": [
+                "미국 UNLV에서 1개월 간 AI·머신러닝·딥러닝의 핵심 개념 및 활용 방식 학습",
+                "이미지 기반 머신러닝 모델 학습 및 모델별 성능을 비교·분석하는 토이 팀 프로젝트 수행",
+                "CES 2024 현장 참관을 통한 AI·디지털 전환 기술의 글로벌 산업 동향 탐색"
+            ]
+        }
+    ],
+    "projects": [
+        {
+            "icon": "🧠",
+            "title": "Persona Twin",
+            "tagline": "전문가 암묵지 구조화를 위한 AI Agent",
+            "cardBody": "전문가 인터뷰·산출물에 담긴 판단 기준을 구조화하는 Persona Twin 프로젝트. RAG/LangGraph 구조 검토, 결측 정보 보완용 보조 Agent 개발 및 GraphRAG 시범 적용에 참여했습니다.",
+            "stackShort": [],
+            "moreCount": 5,
+            "awardCount": 0,
+            "links": {
+                "demo": "",
+                "github": ""
+            },
+            "period": "2026.07~현재",
+            "position": "AI Agent Workflow 검토 · 평가 · 보조 개발",
+            "members": "5명(PM1·기획2·개발2)",
+            "summary": "전문가 인터뷰와 산출물에 담긴 판단 근거·상황 조건·의사결정 흐름을 재사용 가능한 지식으로 구조화하는 Persona Twin AI Agent 프로젝트입니다.\n\n스프린트별로 RAG/LangGraph Agent 동작·응답 평가, 데이터 스키마 변경에 따른 결측 정보 보완용 보조 Agent 개발, 전문가 판단 전이를 위한 GraphRAG 시범 적용에 참여했습니다.\n\n현재는 산출물 기반 암묵지 추출 방식과 인터뷰·데이터 추출 플랫폼을 검토하는 단계입니다.",
+            "stackFull": [
+                "Python",
+                "LangGraph",
+                "RAG",
+                "PostgreSQL",
+                "OpenAI",
+                "Docker",
+                "Git",
+                "React",
+                "Java",
+                "Spring Boot"
+            ],
+            "overview": [
+                "인터뷰 답변만으로 충분히 드러나지 않는 전문가의 판단 맥락을 데이터 스키마와 Agent Workflow에 반영하는 것이 핵심 목표입니다. 1차 구조·성능 검토, 2차 보조 Agent 및 GraphRAG 시범 적용을 수행했으며, 3차 스프린트에서는 산출물 기반 지식 추출과 인터뷰 플랫폼 개발을 진행 중입니다."
+            ],
+            "details": [
+                {
+                    "heading": "1차 스프린트 — 지식 구조·Agent 분석",
+                    "bullets": [
+                        "전문가 인터뷰를 통해 수집한 판단 기준·예외 조건의 구조화 방식과 RAG Agent 아키텍처 검토",
+                        "LangGraph Workflow 코드 및 Agent 실행 흐름 리뷰, 응답 결과 검증·성능 평가 과정 참여"
+                    ]
+                },
+                {
+                    "heading": "2차 스프린트 — 결측 정보 보완 인터뷰",
+                    "bullets": [
+                        "스키마 변경으로 누락된 정보 항목을 보완하기 위한 추가 질문·반복 인터뷰 및 Teach-back 흐름 설계",
+                        "질문 생성·재질문·답변 확인 과정을 지원하는 LangGraph 기반 보조 Agent 개발",
+                        "전문가 암묵지의 판단 맥락 전이를 위한 GraphRAG 구조 시범 적용 및 Agent 동작 검토"
+                    ]
+                },
+                {
+                    "heading": "3차 스프린트 (진행 중) — 산출물 기반 암묵지 추출",
+                    "bullets": [
+                        "전문가 산출물에서 판단 근거와 관련 데이터를 추출하는 구조 검토 및 데이터 스키마 변경",
+                        "2차 보조 Agent를 확장해 추출 정보의 누락·모호한 부분을 추가 확인하는 인터뷰 Agent 설계·개발 예정",
+                        "인터뷰 정보와 산출물 추출 결과를 함께 다루는 데이터 추출 플랫폼 프로토타입 구현 예정"
+                    ]
+                }
+            ],
+            "architectureImage": "",
+            "awards": [],
+            "myRole": [
+                "RAG·LangGraph Agent Workflow 및 코드 검토, 질문·응답 흐름과 성능 평가 과정 참여",
+                "스키마 변경에 따른 결측 정보 보완용 LangGraph 보조 Agent 개발 및 Teach-back 인터뷰 흐름 설계",
+                "GraphRAG 구조 시범 적용과 산출물 기반 추출 구조·스키마 검토 참여"
+            ]
+        },
+        {
+            "icon": "🤖",
+            "title": "대학생 직무탐색 AI Agent",
+            "tagline": "공공기관 연계 맞춤형 직무탐색 AI 프로토타입",
+            "cardBody": "공공기관 대학생 직무탐색 프로그램을 위해 설문·진단 리포트 Agent와 사수 챗봇 기반 직무 체험 Agent를 개발했습니다. 업무 실습 화면과 대화형 피드백을 결합했습니다.",
+            "stackShort": [],
+            "moreCount": 1,
+            "awardCount": 0,
+            "links": {
+                "demo": "",
+                "github": ""
+            },
+            "period": "2026.05.06~07.01",
+            "position": "AI Agent 기획 · 프로토타입 개발",
+            "members": "3명(초기 1인→3인)",
+            "summary": "대학생이 관심 직무를 탐색하고 실제 업무 상황을 경험할 수 있도록 설계한 공공기관 연계 AI Agent 프로젝트입니다.\n\n① 설문·진단 대화 결과를 분석해 개인별 직무탐색 리포트를 생성하는 Agent와 ② 가상 사수 챗봇과 대화하며 화면에서 과제를 수행하는 직무 경험 Agent를 각각 프로토타입으로 구현했습니다.\n\n초기 1인 개발을 거쳐 3인 협업으로 확장했으며, 기관 실무진 피드백을 반영해 질문·실습 흐름을 개선하고 교육용 템플릿·교안까지 구성했습니다.",
+            "stackFull": [
+                "Python",
+                "Django",
+                "React",
+                "LangChain",
+                "LangGraph",
+                "OpenAI",
+                "Supabase",
+                "Prompt Engineering"
+            ],
+            "overview": [
+                "직무탐색 Agent는 설문·진단과 LLM 대화를 연결해 사용자 특성을 파악하고, 맞춤형 직무탐색 리포트를 생성하도록 구성했습니다.",
+                "직무 경험 Agent는 좌측 업무 화면에서 과제를 수행하고 우측 사수 챗봇과 대화하며, 안내·질문·업무 수행이 이어지도록 구성했습니다."
+            ],
+            "details": [
+                {
+                    "heading": "요구사항 분석 및 서비스 구조 설계",
+                    "bullets": [
+                        "공공기관 직무 가이드와 실무진 요구사항을 검토해 직무탐색·직무 경험 단계의 목표와 이용 흐름 정의",
+                        "설문 항목·진단 결과·리포트 생성에 필요한 데이터 스키마와 Agent 대화 시나리오 설계",
+                        "초기 단독 개발로 프로토타입을 구성한 뒤 기관·PM 리뷰를 거쳐 3인 협업 체계로 확장"
+                    ]
+                },
+                {
+                    "heading": "① 설문·진단 기반 직무탐색·리포트 Agent",
+                    "bullets": [
+                        "사용자와 설문 대화를 진행하며 관심·역량 등 직무탐색 정보를 수집하도록 질문 흐름과 프롬프트 템플릿 구성",
+                        "수집한 설문·진단 응답을 개인별 직무탐색 결과 리포트로 연결하는 Agent 프로토타입 구현",
+                        "기관 피드백에 따라 질문 표현과 핵심 진단 항목, 리포트 생성 흐름을 반복 개선"
+                    ]
+                },
+                {
+                    "heading": "② 사수 챗봇 기반 직무 경험 Agent",
+                    "bullets": [
+                        "가상 사수 챗봇이 실무 과제를 안내하고 사용자 질문에 응답하는 대화형 직무 체험 시나리오 기획",
+                        "좌측 실습·업무 수행 화면과 우측 사수 챗봇을 연결해 과제 진행과 대화가 함께 이루어지는 프로토타입 구현",
+                        "실제 직무 수행을 모사하는 과제 흐름과 챗봇 안내 내용을 정리해 이용 경험 검토"
+                    ]
+                },
+                {
+                    "heading": "고객 피드백 반영 및 교육 콘텐츠 전환",
+                    "bullets": [
+                        "공공기관 고객사와 PM 리뷰에서 진단 정확성과 사용자 편의성에 관한 의견을 수집·비교",
+                        "프로토타입 간 장점을 검토하고 핵심 문항·대화 흐름의 수정안을 적용",
+                        "대학생 실습에서 사용할 직무 체험 템플릿과 진행 교안·교육 자료 제작"
+                    ]
+                }
+            ],
+            "architectureImage": "",
+            "awards": [],
+            "myRole": [
+                "기관 직무 가이드·요구사항 분석, 설문·진단 데이터 스키마와 두 Agent의 사용자 시나리오 설계",
+                "초기 1인 개발 단계에서 프롬프트·Agent 대화 흐름 및 Django·React 기반 프로토타입 구현",
+                "기관·PM 피드백을 반영한 핵심 문항·실습 흐름 개선, 교육용 실습 템플릿·교안 제작"
+            ]
+        },
+        {
+            "icon": "☕",
+            "title": "LG 홈카페 무드온",
+            "tagline": "고객 데이터 기반 개인화 홈카페 추천 서비스",
+            "cardBody": "BX·CX 과정에서 다룬 고객 문제 정의와 경험 데이터 분석을 DX 최종 과제로 확장해 홈카페 개인화 추천 서비스를 개발했습니다. 애플리케이션과 Arduino 센서 연동 시연환경을 결과물로 구현했습니다.",
+            "stackShort": [],
+            "moreCount": 5,
+            "awardCount": 1,
+            "links": {
+                "demo": "",
+                "github": "https://github.com/Silverclean091/lgdx3-theex-backend"
+            },
+            "period": "2026.02.19~03.27",
+            "position": "팀장 · 데이터 분석 · 백엔드 개발",
+            "members": "4명 (Front 2 · Back 2)",
+            "summary": "LG전자 DX School 4기의 BX(고객 문제 정의)·CX(고객 경험 데이터 분석)·DX(서비스 구현) 과정을 바탕으로 홈카페 사용자의 취향과 이용 환경에 맞는 개인화 추천 서비스를 기획·개발한 최종 프로젝트입니다.\n\n고객 리뷰 분석으로 주요 고객군과 요구사항을 도출하고, 판매·온습도 데이터를 결합한 추천 데이터셋을 설계했습니다.\n\n최종 결과물은 개인화 추천 애플리케이션과 Arduino 온·습도 센서를 연동한 시연환경입니다.",
+            "stackFull": [
+                "Java",
+                "Spring",
+                "Python",
+                "Pandas",
+                "MySQL",
+                "AWS",
+                "Docker",
+                "GitHub Actions",
+                "Arduino",
+                "Git"
+            ],
+            "overview": [
+                "제품·무드·레시피 탐색과 환경 조건을 고려한 추천을 결합해 홈카페 이용 경험을 개선하는 서비스를 기획했습니다.",
+                "고객 데이터 분석부터 추천 데이터 설계, Spring Boot API 개발·AWS 배포, Arduino 센서 시연까지 애플리케이션 중심으로 구현했습니다."
+            ],
+            "details": [
+                {
+                    "heading": "데이터 분석 및 추천 데이터셋 설계",
+                    "bullets": [
+                        "홈카페 관련 리뷰 약 8.8만 건 수집, 중복·노이즈 제거를 거쳐 약 2.8만 건의 분석 데이터 정제",
+                        "Doc2Vec·LDA 기반 텍스트 분석과 고객 유형 클러스터링을 통한 선호·이용 패턴 및 타깃 고객군 도출",
+                        "Kaggle 가상 판매 데이터와 NOAA 온·습도 데이터를 결합한 상황 맞춤형 추천 데이터셋·로직 설계"
+                    ]
+                },
+                {
+                    "heading": "Spring Boot 기반의 REST API 구현 및 AWS 배포",
+                    "bullets": [
+                        "요구사항·기능 명세와 ERD를 바탕으로 사용자·제품·무드 도메인 중심의 REST API 설계·구현",
+                        "애플리케이션 연동을 위한 데이터 조회·관리 기능 및 API 요청·응답 구조 정리",
+                        "AWS EC2 환경에 백엔드 서비스 배포 및 주요 API 동작 검증"
+                    ]
+                },
+                {
+                    "heading": "아두이노 시연환경 구축",
+                    "bullets": [
+                        "Arduino 온·습도 센서를 활용한 하드웨어 및 측정 데이터 처리 환경 구현",
+                        "온·습도 측정값과 서비스 추천 시나리오를 연결한 애플리케이션·하드웨어 통합 시연환경 구성"
+                    ]
+                },
+                {
+                    "heading": "프로젝트 팀장",
+                    "bullets": [
+                        "Actor/Action·CAM 분석, 요구사항·기능 명세, ERD·시스템 아키텍처 등 핵심 설계 산출물 작성·검토 주도",
+                        "팀원별 역할 분담과 일정 관리, 데이터 분석·애플리케이션·백엔드 개발 결과물의 연결 과정 점검",
+                        "발표자료 구성과 최종 발표 진행, DX 최종 프로젝트 우수상 수상"
+                    ]
+                }
+            ],
+            "architectureImage": "",
+            "awards": [
+                "LG전자 DX School DX 프로젝트 우수상"
+            ],
+            "myRole": [
+                "팀장으로 프로젝트 기획·요구사항 정의, 일정 관리 및 주요 설계 산출물 검토 주도",
+                "고객 리뷰 수집·정제와 추천 데이터셋 설계, 사용자·제품·무드 REST API 개발 및 AWS EC2 배포",
+                "Arduino 온·습도 센서 시연환경 구축, 발표자료 구성·최종 발표 및 결과물 통합 점검"
+            ]
+        },
+        {
+            "icon": "🍳",
+            "title": "ThinCook",
+            "tagline": "요리 초보자 경험 개선을 위한 AI 키친 솔루션",
+            "cardBody": "요리 초보자의 불 조절·조리 경험 문제를 파악하기 위해 약 9만 건의 텍스트를 수집·분석했습니다. 전처리·군집화·토픽 분석 결과를 기반으로 AI 키친 솔루션을 기획했습니다.",
+            "stackShort": [],
+            "moreCount": 2,
+            "awardCount": 1,
+            "links": {
+                "demo": "",
+                "github": ""
+            },
+            "period": "2025.12~2026.03",
+            "position": "데이터 분석 · 고객 경험 문제 정의",
+            "members": "6명",
+            "summary": "요리 초보자의 조리 과정에서 발생하는 불 조절과 주방 사용의 어려움을 고객 경험 데이터로 분석한 CX 프로젝트입니다.\n\n약 9만 건의 온라인 텍스트를 수집·정제하고 형태소 분석, 계층적 군집화, LDA 토픽 모델링을 통해 주요 불편 요소와 고객 요구사항을 도출했습니다.\n\n이를 고객 행동·서비스 이용 흐름으로 연결해 생성형 AI 기반 키친 솔루션 기능과 개선 방향을 기획했으며 CX 프로젝트 우수상을 수상했습니다.",
+            "stackFull": [
+                "Python",
+                "Pandas",
+                "KoNLPy",
+                "Kiwi",
+                "Gensim",
+                "LDA",
+                "SQL"
+            ],
+            "overview": [
+                "요리 초보자 관련 리뷰·커뮤니티 텍스트를 분석해 어떤 조리 상황에서 어려움을 겪는지 데이터 기반으로 정의했습니다.",
+                "전처리 품질 개선과 고객 유형·주요 주제 분석 결과를 CAM·이용 시나리오에 반영해 AI 키친 솔루션을 기획했습니다."
+            ],
+            "details": [
+                {
+                    "heading": "고객 텍스트 수집·전처리",
+                    "bullets": [
+                        "요리 초보자 관련 온라인 리뷰·커뮤니티 텍스트 약 9만 건 수집·분석",
+                        "Selenium 기반 수집과 KoNLPy·Kiwi 형태소 분석, 중복·특수문자·도메인 불용어 처리 과정 구성",
+                        "데이터 특성에 맞춰 정제 규칙·불용어 사전을 개선하고 분석 노이즈 약 75% 감소"
+                    ]
+                },
+                {
+                    "heading": "고객 유형·토픽 분석",
+                    "bullets": [
+                        "형태소 기반 텍스트 특징을 활용한 계층적 군집화 수행 및 덴드로그램·Silhouette 지표로 군집 구성 검토",
+                        "Gensim LDA 토픽 모델링과 Coherence·Perplexity 지표 비교를 통한 주요 분석 주제 선정",
+                        "분석 결과를 바탕으로 고객 유형별 조리 상황·행동 패턴과 핵심 불편 요인 도출"
+                    ]
+                },
+                {
+                    "heading": "고객 경험 분석 및 AI 서비스 기획",
+                    "bullets": [
+                        "CAM(Customer Activity Map)과 고객 관점의 서비스 흐름으로 조리 과정별 Pain Point·Needs 정리",
+                        "불 조절 등 요리 초보자의 반복적인 어려움을 해결할 생성형 AI 키친 솔루션의 핵심 기능·이용 시나리오 기획",
+                        "분석 결과를 서비스 제안의 근거로 연결하고 CX 프로젝트 우수상 수상"
+                    ]
+                }
+            ],
+            "architectureImage": "",
+            "awards": [
+                "LG전자 DX School CX 프로젝트 우수상"
+            ],
+            "myRole": [
+                "Selenium 기반 텍스트 수집·정제, 형태소 분석 및 커스텀 불용어 사전·전처리 파이프라인 개선",
+                "계층적 군집화·Silhouette 분석과 Gensim LDA 토픽 모델 평가·해석",
+                "고객 Pain Point·이용 시나리오 정리 및 생성형 AI 키친 솔루션 기획 참여"
+            ]
+        },
+        {
+            "icon": "🍚",
+            "title": "홍밥 (Hong-Bob)",
+            "tagline": "홍대 혼밥 지도 및 커뮤니티 플랫폼",
+            "cardBody": "홍대 주변 혼밥 장소 탐색과 리뷰 공유를 위한 지도·커뮤니티 웹서비스. ERD·MySQL 모델링, JWT 인증, REST API 개발부터 Docker·AWS EC2 배포까지 백엔드를 구현했습니다.",
+            "stackShort": [],
+            "moreCount": 3,
+            "awardCount": 0,
+            "links": {
+                "demo": "",
+                "github": "https://github.com/cool-Type404/404-backend"
+            },
+            "period": "2026.01.14~03.18",
+            "position": "백엔드 개발 · DB 설계 · 서비스 배포",
+            "members": "4명",
+            "summary": "홍대에서 혼자 식사하기 좋은 장소를 찾고, 경험을 리뷰로 공유할 수 있도록 지도·커뮤니티 기능을 결합한 웹서비스입니다.\n\n4인 팀의 백엔드 담당으로 사용자·식당·리뷰 데이터 모델을 설계하고 JWT 인증과 REST API·CRUD 기능을 구현했습니다.\n\nDocker 컨테이너 환경을 구성하고 AWS EC2에 배포해 서버·데이터베이스 연동까지 수행했습니다.",
+            "stackFull": [
+                "Java",
+                "Spring",
+                "MySQL",
+                "JWT",
+                "AWS",
+                "Docker",
+                "GitHub Actions",
+                "Git"
+            ],
+            "overview": [
+                "장소 탐색과 리뷰 공유 기능을 한 흐름으로 제공해 혼밥 이용자의 정보 탐색·커뮤니티 참여를 돕는 서비스입니다.",
+                "백엔드 중심으로 데이터 모델링, 인증, 주요 기능 API, 서버 배포를 연결해 웹서비스 구현 과정을 수행했습니다."
+            ],
+            "details": [
+                {
+                    "heading": "ERD 및 데이터베이스 설계",
+                    "bullets": [
+                        "사용자·식당·리뷰 등 핵심 데이터의 관계를 정의하고 서비스 기능을 기준으로 ERD 구성",
+                        "MySQL 테이블 구조와 데이터 조회·수정 흐름을 고려한 백엔드 데이터 모델 설계"
+                    ]
+                },
+                {
+                    "heading": "JWT 기반 인증 및 회원 관리",
+                    "bullets": [
+                        "회원가입·로그인 등 회원 기능에 필요한 JWT 기반 인증 흐름 구현",
+                        "사용자 식별 및 인증이 필요한 API의 요청 처리 구조 구성"
+                    ]
+                },
+                {
+                    "heading": "REST API·CRUD 및 프론트엔드 연동",
+                    "bullets": [
+                        "식당 정보·사용자 리뷰·커뮤니티 등 주요 서비스 데이터의 등록·조회·수정·삭제 API 개발",
+                        "프론트엔드와 공유할 API 요청·응답 형식을 정리하고 통합 과정에서 데이터 처리 흐름 점검"
+                    ]
+                },
+                {
+                    "heading": "Docker·AWS EC2 배포",
+                    "bullets": [
+                        "Spring Boot 백엔드를 Docker 기반 실행 환경으로 구성하고 배포 작업 수행",
+                        "AWS EC2 서버에 애플리케이션 배포 후 MySQL 연결 및 주요 서비스 API 동작 확인"
+                    ]
+                }
+            ],
+            "architectureImage": "",
+            "awards": [],
+            "myRole": [
+                "사용자·식당·리뷰 등 핵심 도메인 ERD 및 MySQL 데이터 모델 설계",
+                "JWT 기반 회원 인증·관리 기능과 지도·리뷰·커뮤니티 연동용 REST API·CRUD 구현",
+                "Docker 기반 애플리케이션 컨테이너 구성, AWS EC2 배포 및 서버·DB 연결 검증"
+            ]
+        },
+        {
+            "icon": "📅",
+            "title": "일정은 딱 지금부터!",
+            "tagline": "디지털 펫과 일정 관리를 결합한 캡스톤 프로젝트",
+            "cardBody": "일정·과제 관리에 디지털 펫의 성장·보상 요소를 결합한 캡스톤 웹서비스. Spring Boot·MariaDB 기반 일정 관리 API와 보상 구조를 팀 프로젝트로 설계·구현했습니다.",
+            "stackShort": [],
+            "moreCount": 0,
+            "awardCount": 0,
+            "links": {
+                "demo": "",
+                "github": ""
+            },
+            "period": "2023.09.01~2024.06.12",
+            "position": "캡스톤 팀 프로젝트 개발 참여",
+            "members": "3명",
+            "summary": "과제와 일정을 꾸준히 관리하도록 디지털 펫의 성장·보상 요소를 결합한 캡스톤 웹서비스입니다.\n\n일정 등록·관리 경험과 수행에 따른 보상 흐름을 하나의 서비스로 기획했으며, 3인 팀에서 Spring Boot 백엔드, ERD·MariaDB 구조, 일정 관련 API 및 보상 시스템 설계·개발에 참여했습니다.",
+            "stackFull": [
+                "Java",
+                "Spring",
+                "MariaDB",
+                "Figma",
+                "Git"
+            ],
+            "overview": [
+                "일정 관리라는 실용 기능에 디지털 펫의 성장·보상 경험을 더해 사용자의 지속적인 서비스 이용을 유도하는 웹 플랫폼입니다. 3인 팀에서 사용자 흐름을 검토하고 데이터 모델·API·보상 구조를 연결하는 백엔드 구현에 참여했습니다."
+            ],
+            "details": [
+                {
+                    "heading": "일정 관리·디지털 펫 서비스 구조 설계",
+                    "bullets": [
+                        "일정·과제 등록과 수행 상태 관리, 디지털 펫 성장 요소를 결합한 서비스 흐름 기획",
+                        "사용자의 과제 수행과 보상 경험이 연결되도록 주요 화면·기능 간 관계 검토"
+                    ]
+                },
+                {
+                    "heading": "Spring Boot·MariaDB 기반 백엔드 개발",
+                    "bullets": [
+                        "일정·과제 데이터의 저장·조회 흐름을 중심으로 ERD와 MariaDB 데이터 구조 설계 참여",
+                        "Spring Boot 기반 일정 관리 API 및 디지털 펫 보상 기능 개발 참여"
+                    ]
+                },
+                {
+                    "heading": "팀 협업 및 서비스 구현",
+                    "bullets": [
+                        "Figma를 활용해 사용자 화면과 기능 흐름을 정리하고 구현 요구사항 공유",
+                        "Git 기반으로 팀원들과 개발 작업을 통합하며 웹서비스 기능 연결·최종 시연 준비"
+                    ]
+                }
+            ],
+            "architectureImage": "",
+            "awards": [],
+            "myRole": [
+                "일정·과제 관리와 디지털 펫 보상 흐름을 연결하는 기능·데이터 구조 설계 참여",
+                "Spring Boot·MariaDB 기반 ERD 작성 및 일정 관리 API·보상 로직 구현 참여",
+                "Figma 화면 기획안 검토와 Git 기반 협업을 통한 기능 통합·시연 준비"
+            ]
+        }
+    ],
+    "awards": [
+        {
+            "date": "2026.03.30",
+            "name": "LG전자 DX School 4기",
+            "grade": "우수 수료생",
+            "desc": "교육과정 전체 성적 상위 10% 우수수료생 선정"
+        },
+        {
+            "date": "2026.03.27",
+            "name": "DX 프로젝트 · AI 고객경험 데이터 분석 홈카페 경험 개인화 추천 서비스 기획",
+            "grade": "우수상",
+            "desc": "홈카페 고객 데이터 분석을 통한 이용 패턴 및 타깃 고객군 도출, 온·습도 기반 개인화 추천 서비스 설계·구현",
+            "topic": "LG전자 DX School 4기 프로젝트 | 지능형 고객경험데이터 분석 서비스",
+            "anchor": "award-lg-moodon"
+        },
+        {
+            "date": "2025.12.30",
+            "name": "CX 프로젝트 · 고객경험 데이터 분석 AI 요리초보 키친 솔루션 기획",
+            "grade": "우수상",
+            "desc": "요리 초보자 고객·시장 분석을 통한 주방 이용 불편 및 핵심 요구사항 도출, 생성형 AI 기반 키친 솔루션 기획",
+            "topic": "LG전자 DX School 4기 프로젝트 | 고객경험데이터 처리 서비스",
+            "anchor": "award-thincook"
+        },
+        {
+            "date": "2025.11.21",
+            "name": "BX 프로젝트 · 고객경험 데이터 분석 시니어 스마트홈 솔루션 기획",
+            "grade": "우수상",
+            "desc": "시니어 고객·시장 분석을 통한 스마트홈 이용 불편 및 접근성 문제 도출, 시니어 맞춤형 스마트홈 솔루션 기획",
+            "topic": "LG전자 DX School 4기 프로젝트 | 고객경험데이터 수집 및 기획력 강화"
+        }
+    ],
+    "certificates": [
+        {
+            "date": "2026.06",
+            "name": "정보처리기사",
+            "org": "한국산업인력공단"
+        },
+        {
+            "date": "2026.06",
+            "name": "ADsP (데이터분석준전문가)",
+            "org": "한국데이터산업진흥원"
+        },
+        {
+            "date": "2025.04",
+            "name": "SQLD (SQL 개발자)",
+            "org": "한국데이터산업진흥원"
+        }
+    ],
+    "education": [
+        {
+            "date": "2025.09 ~ 2026.03",
+            "status": "수료",
+            "school": "LG전자 DX School 4기",
+            "major": "AI·데이터 분석·서비스 개발 | 992시간",
+            "points": [
+                "Python·SQL·머신러닝·클라우드·웹 서비스 개발 교육 이수",
+                "데이터 분석·서비스 기획·백엔드 개발 팀 프로젝트 수행",
+                "프로젝트 우수상 3회 및 상위 10% 우수수료생"
+            ]
+        },
+        {
+            "date": "2021.03 ~ 2025.08",
+            "status": "졸업",
+            "school": "대구가톨릭대학교",
+            "major": "소프트웨어융합학과 · 사이버보안전공 복수전공",
+            "points": [
+                "전체 학점 4.31 / 4.5 · 전공 학점 4.42 / 4.5",
+                "컴퓨터공학·소프트웨어 분야 전반의 이론 및 실습 교과목 이수",
+                "i-Keeper 학술동아리 및 캡스톤 프로젝트 활동"
+            ]
+        }
+    ],
+    "career": [
+        {
+            "date": "2026.04.07 ~ 재직 중",
+            "org": "㈜페타소나",
+            "role": "인사이트랩 인턴 | AI Agent 기획·개발",
+            "desc": "공공기관 연계 B2B AI 프로젝트와 자사 Persona Twin AI Agent 프로젝트에 참여하고 있습니다.",
+            "points": [
+                "고객 요구사항 분석, 데이터 스키마·프롬프트 설계, 직무탐색 Agent 프로토타입 구축 및 검증",
+                "전문가 암묵지 구조화, RAG/LangGraph Workflow 검토, 성능 평가 및 보조 Agent 개발 참여",
+                "기관 실무진 커뮤니케이션과 교육 콘텐츠·실습 템플릿 제작"
+            ]
+        }
+    ]
+}
+</script>
+    <script>
+        const ICONS = {
+            github: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0012 .3z"/></svg>',
+            linkedin: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 8.98h4v12H3v-12zM9 8.98h3.8v1.64h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v6.31h-4v-5.6c0-1.33-.02-3.05-1.86-3.05-1.86 0-2.15 1.45-2.15 2.95v5.7H9v-12z"/></svg>',
+            email: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+            phone: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.6A2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.4 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg>',
+            ext: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>',
+            ribbon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.9L7 22l5-3 5 3-1.2-8.1"/></svg>'
+        };
+        const esc = s => String(s).replace(/[&<>"]/g, c => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;'
+        }[c]));
+
+        // ---- Tech icons (Simple Icons paths + brand colors) ----
+        const TECH = {
+            "java": {
+                c: "#ea2d2e",
+                p: "M8.85 18.56s-.92.53.65.71c1.9.22 2.87.19 4.96-.21 0 0 .55.35 1.32.65-4.7 2.01-10.63-.12-6.93-1.15M8.28 15.96s-1.03.76.54.93c2.03.21 3.63.22 6.4-.31 0 0 .38.39.99.6-5.68 1.66-12.01.13-7.93-1.22M13.12 11.55c1.16 1.34-.3 2.54-.3 2.54s2.95-1.52 1.6-3.43c-1.27-1.78-2.24-2.66 3.02-5.72 0 0-8.24 2.06-4.32 6.61M19.33 20.5s.68.56-.75.99c-2.71.82-11.29 1.07-13.68.03-.86-.37.75-.9 1.26-1 .53-.12.83-.1.83-.1-.95-.67-6.17 1.32-2.65 1.89 9.62 1.56 17.53-.7 14.99-1.81M9.29 13.26s-4.38 1.04-1.55 1.42c1.2.16 3.58.12 5.79-.06 1.81-.15 3.63-.48 3.63-.48s-.64.28-1.1.6c-4.45 1.17-13.04.62-10.57-.57 2.09-1.01 3.8-.9 3.8-.9M17.05 17.61c4.52-2.35 2.43-4.61.97-4.3-.36.07-.51.14-.51.14s.13-.2.37-.28c2.76-.97 4.88 2.86-.93 4.58 0 0 .07-.06.1-.14M14.4.8s2.5 2.5-2.37 6.35c-3.91 3.08-.89 4.84 0 6.85-2.29-2.06-3.96-3.88-2.84-5.57C10.83 6.13 15.41 4.95 14.4.8M9.73 23.91c4.34.28 11-.15 11.15-2.2 0 0-.3.78-3.59 1.39-3.7.7-8.26.62-10.97.17 0 0 .55.46 3.41.64",
+                vb: "0 0 24 24"
+            },
+            "spring": {
+                c: "#6db33f",
+                p: "M21.855 1.734a10.98 10.98 0 0 1-1.27 2.225A11.976 11.976 0 1 0 3.28 20.408l.44.395a11.97 11.97 0 0 0 19.686-8.911c.31-3.088-.6-6.994-1.55-10.158zM5.744 20.55a1.02 1.02 0 0 1-1.437.135 1.02 1.02 0 0 1-.135-1.438 1.02 1.02 0 0 1 1.438-.135c.44.361.5 1 .134 1.438zm16.06-3.544c-2.888 3.855-9.09 2.558-13.06 2.744 0 0-.706.042-1.415.16 0 0 .267-.115.61-.24 2.79-.968 4.107-1.16 5.804-2.03 3.188-1.62 6.355-5.166 7.01-8.85-1.21 3.542-4.887 6.59-8.236 7.828-2.293.845-6.437 1.667-6.437 1.667l-.168-.09c-2.82-1.373-2.907-7.484 2.23-9.45 2.25-.865 4.402-.39 6.83-.968 2.59-.616 5.588-2.558 6.806-5.094 1.364 4.05 3.004 10.386.422 13.363z",
+                vb: "0 0 24 24"
+            },
+            "spring boot": {
+                c: "#6db33f",
+                p: "M21.855 1.734a10.98 10.98 0 0 1-1.27 2.225A11.976 11.976 0 1 0 3.28 20.408l.44.395a11.97 11.97 0 0 0 19.686-8.911c.31-3.088-.6-6.994-1.55-10.158zM5.744 20.55a1.02 1.02 0 0 1-1.437.135 1.02 1.02 0 0 1-.135-1.438 1.02 1.02 0 0 1 1.438-.135c.44.361.5 1 .134 1.438zm16.06-3.544c-2.888 3.855-9.09 2.558-13.06 2.744 0 0-.706.042-1.415.16 0 0 .267-.115.61-.24 2.79-.968 4.107-1.16 5.804-2.03 3.188-1.62 6.355-5.166 7.01-8.85-1.21 3.542-4.887 6.59-8.236 7.828-2.293.845-6.437 1.667-6.437 1.667l-.168-.09c-2.82-1.373-2.907-7.484 2.23-9.45 2.25-.865 4.402-.39 6.83-.968 2.59-.616 5.588-2.558 6.806-5.094 1.364 4.05 3.004 10.386.422 13.363z",
+                vb: "0 0 24 24"
+            },
+            "python": {
+                c: "#3776ab",
+                p: "M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z",
+                vb: "0 0 24 24"
+            },
+            "jpa": {
+                c: "#59a869",
+                p: "M3 3h8v8H3zm2 2v4h4V5zm8 8h8v8h-8zm2 2v4h4v-4zM11 7h3.5a1.5 1.5 0 011.5 1.5V13h2v-4.5A3.5 3.5 0 0014.5 5H11zm2 10H9.5A1.5 1.5 0 018 15.5V11H6v4.5A3.5 3.5 0 009.5 19H13z",
+                vb: "0 0 24 24"
+            },
+            "hibernate": {
+                c: "#59666c",
+                p: "M12 0L1.606 6v12L12 24l10.394-6V6zm0 2.31l8.394 4.845v9.69L12 21.69l-8.394-4.845v-9.69z",
+                vb: "0 0 24 24"
+            },
+            "celery": {
+                c: "#a9cc51",
+                p: "M12 0a12 12 0 100 24 12 12 0 000-24zm4.8 8.4l-4.8 8.4-4.8-8.4h3.6L12 12l1.2-3.6z",
+                vb: "0 0 24 24"
+            },
+            "postgresql": {
+                c: "#4169e1",
+                p: "M17.128.06a11.36 11.36 0 0 0-3.32.464l-.062.018a11.144 11.144 0 0 0-1.24-.103c-1.716-.03-3.196.39-4.4 1.108-1.19-.402-3.65-1.148-6.24-.982C.5 1.14-.462 3.31.19 6.638c.194.99.663 2.658 1.155 4.1.492 1.44 1.005 2.75 1.286 3.253.334.6.685 1.017 1.11 1.276.362.22.78.31 1.176.264a1.72 1.72 0 0 0 .84-.363c.235.303.485.44.71.52.293.104.582.115.84.086.09-.01.184-.027.28-.05.014.106.03.21.048.31.16.86.437 1.52.87 2.02.437.505 1.02.816 1.71.94.03.006.06.01.09.014-.033.09-.05.18-.05.27 0 .414.163.796.44 1.075.398.4 1.02.615 1.85.64h.03c.855 0 1.5-.212 1.925-.632a2.02 2.02 0 0 0 .57-1.09c.075-.36.06-.68.04-.914l.01-.02.02-.05c.586.05 1.24-.02 1.79-.28.44-.207.99-.61 1.44-1.48.26-.503.51-1.14.72-1.887.62.16 1.29.2 1.96.075 1.31-.243 2.24-1.09 2.24-2.16 0-1.04-.87-1.9-2.16-2.13a3.79 3.79 0 0 0-.56-.06c.11-.71.13-1.44.06-2.17-.09-.95-.31-1.83-.66-2.62A6.79 6.79 0 0 0 21.34 2.4C20.02.85 18.13.09 17.128.06z",
+                vb: "0 0 24 24"
+            },
+            "mediapipe": {
+                c: "#0097a7",
+                p: "M12 2a10 10 0 100 20 10 10 0 000-20zm-1 4.5v11L4 12zm2 0l7 5.5-7 5.5z",
+                vb: "0 0 24 24"
+            },
+            "scikit-learn": {
+                c: "#f7931e",
+                p: "M9.8 2.6a9.5 9.5 0 00-5.4 3.3l3.6 3.6a4.5 4.5 0 011.8-1.1zm4.4 0v5.8a4.5 4.5 0 011.8 1.1l3.6-3.6a9.5 9.5 0 00-5.4-3.3zM3.1 8a9.5 9.5 0 000 8l3.6-3.6a4.5 4.5 0 010-.8zm17.8 0l-3.6 3.6a4.5 4.5 0 010 .8l3.6 3.6a9.5 9.5 0 000-8zM7.4 14.5l-3.6 3.6a9.5 9.5 0 005.4 3.3v-5.8a4.5 4.5 0 01-1.8-1.1zm9.2 0a4.5 4.5 0 01-1.8 1.1v5.8a9.5 9.5 0 005.4-3.3z",
+                vb: "0 0 24 24"
+            },
+            "xgboost": {
+                c: "#337ab7",
+                p: "M12 1.5L2.5 6.75v10.5L12 22.5l9.5-5.25V6.75zm0 2.35l6.9 3.8L12 11.45 5.1 7.65zM4.5 9.3l6.5 3.6v6.9l-6.5-3.6zm15 0v6.9l-6.5 3.6v-6.9z",
+                vb: "0 0 24 24"
+            },
+            "css": {
+                c: "#663399",
+                p: "M0 0h24v24H0zm12 2.4L4.8 4.2l.72 8.28L12 14.4l6.48-1.92.72-8.28zm4.44 3.24l-.12 1.44H8.76l.12 1.44h6.36l-.36 4.08L12 13.44l-2.88-.84-.12-1.44h1.44l.06.72 1.5.42 1.5-.42.12-1.68H8.4l-.36-4.32h8.52z",
+                vb: "0 0 24 24"
+            },
+            "xml": {
+                c: "#005fad",
+                p: "M4 3h16a1 1 0 011 1v16a1 1 0 01-1 1H4a1 1 0 01-1-1V4a1 1 0 011-1zm2.9 6.2L4.6 12l2.3 2.8h1.7l-2.3-2.8 2.3-2.8zm10.2 0l2.3 2.8-2.3 2.8h-1.7l2.3-2.8-2.3-2.8zM10.2 15h1.4l1.9-6h-1.4z",
+                vb: "0 0 24 24"
+            },
+            "querydsl": {
+                c: "#0089d0",
+                p: "M12 2C6.5 2 2 4 2 6.5v11C2 20 6.5 22 12 22s10-2 10-4.5v-11C22 4 17.5 2 12 2zm0 2c4.7 0 8 1.6 8 2.5S16.7 9 12 9 4 7.4 4 6.5 7.3 4 12 4zm8 5.9v2.6c0 .9-3.3 2.5-8 2.5s-8-1.6-8-2.5V9.9C5.7 11 8.7 11.5 12 11.5s6.3-.5 8-1.6zm0 5v2.6c0 .9-3.3 2.5-8 2.5s-8-1.6-8-2.5v-2.6c1.7 1.1 4.7 1.6 8 1.6s6.3-.5 8-1.6z",
+                vb: "0 0 24 24"
+            },
+            "mybatis": {
+                c: "#dc291e",
+                p: "M12 2L2 7v10l10 5 10-5V7zm0 2.2l6.5 3.25L12 10.7 5.5 7.45zM4 9.1l7 3.5v7.3l-7-3.5zm16 0v7.3l-7 3.5v-7.3z",
+                vb: "0 0 24 24"
+            },
+            "websocket": {
+                c: "#010101",
+                p: "M6.4 2.1L4.3 4.2 12.1 12l-7.8 7.8 2.1 2.1L16 12zm5.6 0L9.9 4.2 17.7 12l-7.8 7.8 2.1 2.1L21.6 12z",
+                vb: "0 0 24 24"
+            },
+            "sse": {
+                c: "#ff6c37",
+                p: "M3 5h18v2H3zm0 6h12v2H3zm0 6h18v2H3zm15-6a2 2 0 100 4 2 2 0 000-4z",
+                vb: "0 0 24 24"
+            },
+            "mysql": {
+                c: "#4479a1",
+                p: "M16.405 5.501c-.115 0-.193.014-.274.033v.013h.014c.054.104.146.18.214.273.054.107.1.214.154.32l.014-.015c.094-.066.14-.172.14-.333-.04-.047-.046-.094-.08-.14-.04-.067-.126-.1-.18-.153zM5.77 18.695h-.927a50.854 50.854 0 0 0-.27-4.41h-.008l-1.41 4.41H2.45l-1.4-4.41h-.01a72.892 72.892 0 0 0-.195 4.41H0c.055-1.966.192-3.81.41-5.53h1.15l1.335 4.064h.008l1.347-4.064h1.095c.242 2.015.384 3.86.428 5.53zm4.017-4.08c-.378 2.045-.876 3.533-1.492 4.464-.482.716-1.01 1.073-1.583 1.073-.153 0-.34-.046-.566-.138v-.494c.11.017.24.026.386.026.268 0 .483-.075.647-.222.197-.18.295-.382.295-.605 0-.155-.077-.47-.23-.944L6.29 14.615h.91l.727 2.36c.164.536.233.91.205 1.123.4-1.064.678-2.227.835-3.483zm12.325 4.08h-2.63v-5.53h.885v4.85h1.745zm-3.32.135l-1.016-.5c.09-.076.177-.158.255-.25.433-.506.648-1.258.648-2.253 0-1.83-.718-2.746-2.155-2.746-.704 0-1.254.232-1.65.697-.43.508-.646 1.256-.646 2.245 0 .972.19 1.686.574 2.14.35.41.877.615 1.583.615.264 0 .506-.033.725-.098l1.325.772.36-.573zM15.5 17.588c-.225-.36-.337-.94-.337-1.736 0-1.393.424-2.09 1.27-2.09.443 0 .77.167.977.5.224.362.336.936.336 1.723 0 1.404-.424 2.108-1.27 2.108-.445 0-.77-.167-.978-.5zm-1.658-.425c0 .47-.172.856-.516 1.156-.344.3-.803.45-1.384.45-.543 0-1.064-.172-1.573-.515l.237-.476c.438.22.833.328 1.187.328.336 0 .6-.074.79-.222a.75.75 0 0 0 .303-.62c0-.31-.216-.575-.61-.795-.363-.2-.61-.34-.752-.42-.28-.16-.53-.34-.727-.55-.28-.32-.42-.68-.42-1.08 0-.44.153-.795.46-1.065.307-.27.703-.405 1.19-.405.5 0 .958.13 1.376.39l-.212.476a2.744 2.744 0 0 0-1.045-.216c-.288 0-.51.07-.665.207a.68.68 0 0 0-.234.526c0 .308.22.572.628.792.373.2.616.34.727.42.28.16.529.335.746.535.28.32.42.677.42 1.073zM23.363 6.72c-.535-.014-.95.04-1.297.187-.1.04-.26.04-.274.167.055.053.063.14.11.214.08.134.218.313.346.407.14.11.28.216.427.31.26.16.555.255.81.416.145.094.29.213.435.313.073.05.12.14.214.173v-.02c-.046-.06-.06-.147-.106-.214-.067-.067-.134-.127-.2-.193a3.223 3.223 0 0 0-.694-.675c-.214-.146-.68-.35-.767-.596l-.014-.014c.146-.014.32-.067.46-.11.227-.06.435-.047.67-.107.106-.026.213-.06.32-.094v-.06c-.12-.12-.21-.283-.334-.396a8.867 8.867 0 0 0-1.104-.823c-.21-.134-.48-.22-.703-.334-.08-.04-.214-.06-.26-.127-.12-.146-.187-.34-.274-.514a17.69 17.69 0 0 1-.547-1.163c-.12-.262-.193-.523-.34-.763-.69-1.137-1.437-1.826-2.586-2.5-.247-.14-.54-.2-.85-.274-.166-.008-.333-.02-.5-.027-.11-.047-.216-.174-.31-.235C15.634.856 13.74-.15 13.194.01c-.106.088-.164.245-.226.383.078.226.196.417.322.617.086.132.183.283.263.427.05.093.06.187.106.286.11.24.216.526.36.75.075.11.157.226.246.325.055.06.146.09.16.19-.09.13-.096.32-.146.48-.226.72-.14 1.616.19 2.15.1.164.34.517.667.38.286-.117.222-.484.304-.807.02-.073.008-.127.044-.174v.014l.257.523c.19.307.53.628.813.84.146.11.264.302.45.373v-.02h-.014c-.037-.056-.093-.08-.14-.126a3.007 3.007 0 0 1-.322-.37 8.055 8.055 0 0 1-.694-1.13c-.1-.19-.187-.4-.267-.59-.037-.073-.037-.184-.1-.22-.09.135-.222.25-.29.41-.114.263-.128.585-.17.92-.024.008-.014 0-.024.014-.196-.047-.264-.25-.336-.42-.184-.437-.216-1.137-.056-1.64.043-.13.234-.54.16-.665-.04-.12-.16-.187-.226-.28-.08-.114-.166-.26-.22-.386-.147-.343-.22-.72-.38-1.064-.073-.16-.2-.327-.302-.48-.114-.174-.24-.3-.33-.507-.03-.073-.073-.19-.02-.267.014-.053.044-.073.093-.087.083-.067.32.026.403.06.235.093.43.18.63.31.093.06.19.177.31.216h.14c.214.05.454.014.653.073.353.107.67.274.955.454a5.895 5.895 0 0 1 2.07 2.267c.087.166.126.32.207.494.16.36.354.727.514 1.077.16.343.313.694.54.98.116.15.586.23.78.31.14.06.36.114.487.19.24.146.475.313.702.473.113.08.462.253.482.393z",
+                vb: "0 0 24 24"
+            },
+            "redis": {
+                c: "#ff4438",
+                p: "M10.5 2.661l.54.997-1.797.644 2.409.218.748 1.246.467-1.121 2.077-.208-1.61-.613 1.028-.997-1.61.717-1.653-.997.653-.997-1.35.997.997-1.049zm7.203 5.936l-6.106 2.409-1.578-3.469-3.926 1.567 1.578 3.469-6.106 2.409 9.646 3.926 9.646-3.926-2.72-1.062zm2.077 6.334L11.6 18.318 3.417 14.931l-1.578.644 9.646 3.926 9.646-3.926z",
+                vb: "0 0 24 24"
+            },
+            "aws": {
+                c: "#ff9900",
+                p: "M6.763 10.036c0 .296.032.535.088.71.064.176.144.368.256.576.04.063.056.127.056.183 0 .08-.048.16-.152.24l-.503.335a.383.383 0 0 1-.208.072c-.08 0-.16-.04-.239-.112a2.47 2.47 0 0 1-.287-.375 6.18 6.18 0 0 1-.248-.471c-.622.734-1.405 1.101-2.347 1.101-.67 0-1.205-.191-1.596-.574-.391-.383-.59-.894-.59-1.533 0-.678.239-1.23.726-1.644.487-.415 1.133-.623 1.955-.623.271 0 .551.024.847.064.296.04.6.104.918.176v-.583c0-.607-.127-1.03-.375-1.277-.255-.248-.686-.367-1.3-.367-.28 0-.568.031-.863.103-.295.072-.583.16-.862.272a2.287 2.287 0 0 1-.28.104.488.488 0 0 1-.127.023c-.112 0-.168-.08-.168-.247v-.391c0-.128.016-.224.056-.28a.597.597 0 0 1 .224-.167c.279-.144.614-.264 1.005-.36a4.84 4.84 0 0 1 1.246-.151c.95 0 1.644.216 2.091.647.439.43.662 1.085.662 1.963v2.586zm-3.24 1.214c.263 0 .534-.048.822-.144.287-.096.543-.271.758-.51.128-.152.224-.32.272-.512.047-.191.08-.423.08-.694v-.335a6.66 6.66 0 0 0-.735-.136 6.02 6.02 0 0 0-.75-.048c-.535 0-.926.104-1.19.32-.263.215-.39.518-.39.917 0 .375.095.655.295.846.191.2.47.296.838.296zm6.41.862c-.144 0-.24-.024-.304-.08-.064-.048-.12-.16-.168-.311L7.586 5.55a1.398 1.398 0 0 1-.072-.32c0-.128.064-.2.191-.2h.783c.151 0 .255.025.31.08.065.048.113.16.16.312l1.342 5.284 1.245-5.284c.04-.16.088-.264.151-.312a.549.549 0 0 1 .32-.08h.638c.152 0 .256.025.32.08.063.048.12.16.151.312l1.261 5.348 1.381-5.348c.048-.16.104-.264.16-.312a.52.52 0 0 1 .311-.08h.743c.127 0 .2.065.2.2 0 .04-.009.08-.017.128a1.137 1.137 0 0 1-.056.2l-1.923 6.17c-.048.16-.104.263-.168.311a.51.51 0 0 1-.303.08h-.687c-.151 0-.255-.024-.32-.08-.063-.056-.119-.16-.15-.32l-1.238-5.148-1.23 5.14c-.04.16-.087.264-.15.32-.065.056-.177.08-.32.08zm10.256.215c-.415 0-.83-.048-1.229-.143-.399-.096-.71-.2-.918-.32-.128-.071-.215-.151-.247-.223a.563.563 0 0 1-.048-.224v-.407c0-.167.064-.247.183-.247.048 0 .096.008.144.024.048.016.12.048.2.08.271.12.566.215.878.279.319.064.63.096.95.096.502 0 .894-.088 1.165-.264a.86.86 0 0 0 .415-.758.777.777 0 0 0-.215-.559c-.144-.151-.416-.287-.807-.415l-1.157-.36c-.583-.183-1.014-.454-1.277-.813a1.902 1.902 0 0 1-.4-1.158c0-.335.073-.63.216-.886.144-.255.335-.479.575-.654.24-.184.51-.32.83-.415.32-.096.655-.136 1.006-.136.175 0 .359.008.535.032.183.024.35.056.518.088.16.04.312.08.455.127.144.048.256.096.336.144a.69.69 0 0 1 .24.2.43.43 0 0 1 .071.263v.375c0 .168-.064.256-.184.256a.83.83 0 0 1-.303-.096 3.652 3.652 0 0 0-1.532-.311c-.455 0-.815.071-1.062.223-.248.152-.375.383-.375.71 0 .224.08.416.24.567.159.152.454.304.877.44l1.134.36c.574.183.99.439 1.237.766.247.327.367.702.367 1.117 0 .343-.072.655-.207.926-.144.272-.336.511-.583.703-.248.2-.543.343-.886.447-.36.111-.734.167-1.142.167zM21.698 16.207c-2.626 1.94-6.442 2.969-9.722 2.969-4.598 0-8.74-1.7-11.87-4.526-.247-.223-.024-.527.272-.351 3.384 1.963 7.559 3.153 11.877 3.153 2.914 0 6.114-.607 9.06-1.852.439-.2.814.287.383.607zM22.792 14.961c-.336-.43-2.22-.207-3.074-.103-.255.032-.295-.192-.063-.36 1.5-1.053 3.967-.75 4.254-.399.287.36-.08 2.826-1.485 4.007-.215.184-.423.088-.327-.151.32-.79 1.03-2.57.694-3.001z",
+                vb: "0 0 24 24"
+            },
+            "docker": {
+                c: "#2496ed",
+                p: "M13.983 11.078h2.119a.186.186 0 0 0 .186-.185V9.006a.186.186 0 0 0-.186-.186h-2.119a.185.185 0 0 0-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 0 0 .186-.186V3.574a.186.186 0 0 0-.186-.185h-2.118a.185.185 0 0 0-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 0 0 .186-.186V6.29a.186.186 0 0 0-.186-.185h-2.118a.185.185 0 0 0-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 0 0 .184-.186V6.29a.185.185 0 0 0-.185-.185H8.1a.185.185 0 0 0-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 0 0 .185-.186V6.29a.185.185 0 0 0-.185-.185H5.136a.186.186 0 0 0-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 0 0 .186-.185V9.006a.186.186 0 0 0-.186-.186h-2.118a.185.185 0 0 0-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 0 0 .184-.185V9.006a.185.185 0 0 0-.184-.186h-2.12a.185.185 0 0 0-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 0 0 .185-.185V9.006a.185.185 0 0 0-.185-.186h-2.12a.186.186 0 0 0-.185.185v1.888c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 0 0 .184-.185V9.006a.185.185 0 0 0-.184-.186h-2.12a.185.185 0 0 0-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 0 0-.75.748 11.376 11.376 0 0 0 .692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137a16.09 16.09 0 0 0 2.93-.266 12.099 12.099 0 0 0 3.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288z",
+                vb: "0 0 24 24"
+            },
+            "github actions": {
+                c: "#2088ff",
+                p: "M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.191-1.191a.5.5 0 0 1 .708.707l-1.545 1.544a.5.5 0 0 1-.354.145zm9.353-.147l1.544-1.544a.5.5 0 0 0-.707-.707l-1.19 1.19-.392-.39a.5.5 0 1 0-.707.707l.745.744a.5.5 0 0 0 .707 0zM11.85 9.14a.5.5 0 0 1 0-.707l3.06-3.06a.5.5 0 0 1 .707 0l3.06 3.06a.5.5 0 1 1-.707.707l-2.706-2.706-2.707 2.706a.5.5 0 0 1-.707 0zM3.5 12a8.5 8.5 0 1 1 17 0 8.5 8.5 0 0 1-17 0zM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z",
+                vb: "0 0 24 24"
+            },
+            "jwt": {
+                c: "#d63aff",
+                p: "M10.2 0v6.456L12 8.928l1.8-2.472V0zm3.6 6.456v3.072l2.904-.96L20.52 3.36l-2.928-2.136zm2.904 2.112l-1.8 2.496 2.928.936 6.144-1.992-1.128-3.432zM17.832 12l-2.928.936 1.8 2.496 6.144 1.992 1.128-3.432zm-1.128 3.432l-2.904-.96v3.072l3.792 5.232 2.928-2.136zM13.8 17.544L12 15.072l-1.8 2.472V24h3.6zm-3.6 0v-3.072l-2.904.96L3.48 20.64l2.928 2.136zm-2.904-2.112l1.8-2.496L6.168 12 .024 13.992l1.128 3.432zM6.168 12l2.928-.936-1.8-2.496-6.144-1.992L.024 9.96zm1.128-3.432l2.904.96V6.456L6.408 1.224 3.48 3.36z",
+                vb: "0 0 24 24"
+            },
+            "elasticsearch": {
+                c: "#005571",
+                p: "M2.708 12.454h11.421a3.16 3.16 0 0 0 1.541-.408 3.135 3.135 0 0 0 0-5.45 3.16 3.16 0 0 0-1.541-.407H5.75a11.97 11.97 0 0 0-3.042 6.265zm11.421 4.14H2.708A11.97 11.97 0 0 0 5.75 22.86h8.379a3.135 3.135 0 0 0 0-6.265zm7.446-9.577a3.005 3.005 0 0 0-2.87-2.12 2.95 2.95 0 0 0-1.36.33 4.66 4.66 0 0 1 .806 2.622 4.7 4.7 0 0 1-2.317 4.045c.14.006.28.006.42 0h.001a4.68 4.68 0 0 1 1.896.401 2.95 2.95 0 0 0 1.36.33 3.006 3.006 0 0 0 2.87-2.12 6.02 6.02 0 0 0 0-3.508zM4.44 4.14A11.94 11.94 0 0 1 12 1.5c3.09 0 5.892 1.17 8.014 3.087a4.02 4.02 0 0 0-2.088-.587 4.06 4.06 0 0 0-2.316.723 4.68 4.68 0 0 0-2.61-.786H5.75c-.462 0-.906.09-1.31.203z",
+                vb: "0 0 24 24"
+            },
+            "spring batch": {
+                c: "#6db33f",
+                p: "M21.855 1.734a10.98 10.98 0 0 1-1.27 2.225A11.976 11.976 0 1 0 3.28 20.408l.44.395a11.97 11.97 0 0 0 19.686-8.911c.31-3.088-.6-6.994-1.55-10.158zM5.744 20.55a1.02 1.02 0 0 1-1.437.135 1.02 1.02 0 0 1-.135-1.438 1.02 1.02 0 0 1 1.438-.135c.44.361.5 1 .134 1.438zm16.06-3.544c-2.888 3.855-9.09 2.558-13.06 2.744 0 0-.706.042-1.415.16 0 0 .267-.115.61-.24 2.79-.968 4.107-1.16 5.804-2.03 3.188-1.62 6.355-5.166 7.01-8.85-1.21 3.542-4.887 6.59-8.236 7.828-2.293.845-6.437 1.667-6.437 1.667l-.168-.09c-2.82-1.373-2.907-7.484 2.23-9.45 2.25-.865 4.402-.39 6.83-.968 2.59-.616 5.588-2.558 6.806-5.094 1.364 4.05 3.004 10.386.422 13.363z",
+                vb: "0 0 24 24"
+            },
+            "kotlin": {
+                grad: ["#e44857", "#c711e1", "#7f52ff"],
+                p: "M24 24H0V0h24L12 12Z",
+                vb: "0 0 24 24"
+            },
+            "react": {
+                c: "#61dafb",
+                p: "M12 10.11c1.03 0 1.87.84 1.87 1.89 0 1-.84 1.85-1.87 1.85-1.03 0-1.87-.85-1.87-1.85 0-1.05.84-1.89 1.87-1.89M7.37 20c.63.38 2.01-.2 3.6-1.7-.52-.59-1.03-1.23-1.51-1.9-.82-.08-1.63-.2-2.4-.36-.51 2.14-.32 3.61.31 3.96m.71-5.74l-.29-.51c-.11.29-.22.58-.29.86.27.06.57.11.88.16l-.3-.51m6.54-.76l.81-1.5-.81-1.5c-.3-.53-.62-1-.91-1.47C13.17 9 12.6 9 12 9c-.6 0-1.17 0-1.71.03-.29.47-.61.94-.91 1.47L8.66 12l.82 1.5c.3.53.62 1 .91 1.47.54.03 1.11.03 1.71.03.6 0 1.17 0 1.71-.03.29-.47.61-.94.91-1.47M12 6.78c-.19.22-.39.45-.59.72h1.18c-.2-.27-.4-.5-.59-.72m0 10.44c.19-.22.39-.45.59-.72h-1.18c.2.27.4.5.59.72M16.62 4c-.62-.38-2 .2-3.59 1.7.52.59 1.03 1.23 1.51 1.9.82.08 1.63.2 2.4.36.51-2.14.32-3.61-.32-3.96m-.7 5.74l.29.51c.11-.29.22-.58.29-.86-.27-.06-.57-.11-.88-.16l.3.51m1.45-7.05c1.47.84 1.63 3.05 1.01 5.63 2.54.75 4.37 1.99 4.37 3.68 0 1.69-1.83 2.93-4.37 3.68.62 2.58.46 4.79-1.01 5.63-1.46.84-3.45-.12-5.37-1.95-1.92 1.83-3.91 2.79-5.38 1.95-1.46-.84-1.62-3.05-1-5.63-2.54-.75-4.37-1.99-4.37-3.68 0-1.69 1.83-2.93 4.37-3.68-.62-2.58-.46-4.79 1-5.63 1.47-.84 3.46.12 5.38 1.95 1.92-1.83 3.91-2.79 5.37-1.95M17.08 12c.34.75.64 1.5.89 2.26 2.1-.63 3.28-1.53 3.28-2.26 0-.73-1.18-1.63-3.28-2.26-.25.76-.55 1.51-.89 2.26M6.92 12c-.34-.75-.64-1.5-.89-2.26-2.1.63-3.28 1.53-3.28 2.26 0 .73 1.18 1.63 3.28 2.26.25-.76.55-1.51.89-2.26m9 2.26l-.3.51c.31-.05.61-.1.88-.16-.07-.28-.18-.57-.29-.86l-.29.51m-2.89 4.04c1.59 1.5 2.97 2.08 3.59 1.7.64-.35.83-1.82.32-3.96-.77.16-1.58.28-2.4.36-.48.67-.99 1.31-1.51 1.9M8.08 9.74l.3-.51c-.31.05-.61.1-.88.16.07.28.18.57.29.86l.29-.51m2.89-4.04C9.38 4.2 8 3.62 7.37 4c-.63.35-.82 1.82-.31 3.96.77-.16 1.58-.28 2.4-.36.48-.67.99-1.31 1.51-1.9Z",
+                vb: "0 0 24 24"
+            },
+            "git": {
+                c: "#f05032",
+                p: "M23.546 10.93L13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.846 1.846 0 0 1-.404-1.996L12.86 8.955v6.525a1.838 1.838 0 1 1-1.516-.052V8.833a1.838 1.838 0 0 1-.998-2.41L7.636 3.7.45 10.881a1.55 1.55 0 0 0 0 2.188l10.48 10.477a1.55 1.55 0 0 0 2.187 0l10.43-10.43a1.55 1.55 0 0 0 0-2.187",
+                vb: "0 0 24 24"
+            },
+            "jira": {
+                c: "#0052cc",
+                p: "M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058A5.218 5.218 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0z",
+                vb: "0 0 24 24"
+            },
+            "php": {
+                c: "#777bb4",
+                p: "M12 5.5C5.373 5.5 0 8.582 0 12.4c0 3.816 5.373 6.898 12 6.898S24 16.216 24 12.4C24 8.582 18.627 5.5 12 5.5zM8.14 15.6H6.66l.53-2.7H5.79l-.53 2.7H3.78l1.28-6.5h3.34c1.06 0 1.72.6 1.5 1.72l-.44 2.24c-.11.56-.66 1.04-1.32 1.04zm-.7-3.8H6.32l-.36 1.86h1.06c.4 0 .74-.24.82-.66l.16-.82c.06-.32-.14-.38-.56-.38zm7.36 3.8h-1.48l.53-2.72c.05-.28.03-.5-.35-.5h-1.02l-.62 3.22h-1.48l1.28-6.5h1.48l-.35 1.78h1.32c1.02 0 1.4.5 1.24 1.34l-.42 2.08zm5.44-3.8h-1.12l-.36 1.86h1.06c.4 0 .74-.24.82-.66l.16-.82c.06-.32-.14-.38-.56-.38zm.7 3.8h-1.48l.53-2.7h-1.4l-.53 2.7h-1.48l1.28-6.5h3.34c1.06 0 1.72.6 1.5 1.72l-.44 2.24c-.11.56-.66 1.04-1.32 1.04z",
+                vb: "0 0 24 24"
+            },
+            "flask": {
+                c: "#000000",
+                p: "M9.719.313v.062c.062.032.14.032.187.094.157.14.25.406.313.61.156.578.171 1.234.171 1.859-.015.812-.03 1.64-.062 2.453-.016.297.062.61-.031.906-.11.25-.469.407-.672.594-.61.5-1.234 1.031-1.61 1.734-.5.906-.53 1.984-.53 2.984 0 3.485.015 6.97.015 10.454 0 .453.031.937-.14 1.359-.126.297-.407.531-.5.844-.079.234-.032.53.109.734.203.297.562.407.906.454.61.078 1.234.062 1.86.062h2.093c.61 0 1.235.016 1.844-.062.344-.047.688-.157.906-.454.14-.203.188-.5.11-.734-.094-.313-.375-.547-.5-.844-.172-.422-.141-.906-.141-1.36 0-3.483 0-6.968.015-10.452 0-1-.03-2.079-.53-2.985-.376-.703-1-1.234-1.61-1.734-.203-.187-.562-.344-.671-.594-.094-.297-.016-.61-.031-.906a70.99 70.99 0 0 1-.063-2.453c0-.625.016-1.281.172-1.86.063-.202.156-.468.313-.608.046-.063.125-.063.187-.094V.312c-.719.016-1.437 0-2.156 0-.688 0-1.375.016-2.079.001z",
+                vb: "0 0 24 24"
+            },
+            "android": {
+                c: "#3ddc84",
+                p: "M17.523 15.341a1.001 1.001 0 100-2.002 1.001 1.001 0 000 2.002m-11.046 0a1.001 1.001 0 110-2.002 1.001 1.001 0 010 2.002m11.405-6.02l1.997-3.46a.416.416 0 00-.152-.567.416.416 0 00-.568.152l-2.022 3.503C15.593 8.24 13.856 7.85 12 7.85s-3.593.39-5.137 1.098L4.841 5.445a.416.416 0 00-.568-.152.416.416 0 00-.152.568l1.997 3.46C2.688 11.185.376 14.658 0 18.759h24c-.376-4.101-2.688-7.574-6.118-9.438",
+                vb: "0 0 24 24"
+            },
+            "aws s3": {
+                c: "#569a31",
+                p: "M20.4 4.8L12 2 3.6 4.8v14.4L12 22l8.4-2.8zM12 4.1l5.6 1.87v3.3L12 11.1 6.4 9.27v-3.3zm-6 7.3l5 1.7v6.4l-5-1.67zm7 8.1v-6.4l5-1.7v6.43z",
+                vb: "0 0 24 24"
+            },
+            "aws ec2": {
+                c: "#ed7100",
+                p: "M14.32 4.75l-1.6.92v3.28l1.6.9V4.75zM4.6 6.9v10.2l7.4 4.27 7.4-4.27V6.9L12 2.63 4.6 6.9zm2 1.15L12 4.94l5.4 3.11v8.9L12 20.06l-5.4-3.11v-8.9zM9.68 4.75v5.1l1.6-.9V5.67l-1.6-.92zM3 3v3h1.5V4.5H6V3H3zm15 0v1.5h1.5V6H21V3h-3zM4.5 18H3v3h3v-1.5H4.5V18zm15 0v1.5H18V21h3v-3h-1.5z",
+                vb: "0 0 24 24"
+            },
+            "aws rds": {
+                c: "#527fff",
+                p: "M12 2L4 6.5v11L12 22l8-4.5v-11L12 2zm0 2.3l5.9 3.3-5.9 3.3-5.9-3.3L12 4.3zM5.5 9.1l5.7 3.2v6.5l-5.7-3.2V9.1zm7.2 9.7v-6.5l5.7-3.2v6.5l-5.7 3.2zM8 13.5c0 .8 1.8 1.5 4 1.5s4-.7 4-1.5",
+                vb: "0 0 24 24"
+            },
+            "rds": {
+                c: "#527fff",
+                p: "M12 2L4 6.5v11L12 22l8-4.5v-11L12 2zm0 2.3l5.9 3.3-5.9 3.3-5.9-3.3L12 4.3zM5.5 9.1l5.7 3.2v6.5l-5.7-3.2V9.1zm7.2 9.7v-6.5l5.7-3.2v6.5l-5.7 3.2z",
+                vb: "0 0 24 24"
+            },
+            "ai": {
+                c: "#e8562d",
+                p: "M12 2a2 2 0 012 2v1h2a3 3 0 013 3v1a2 2 0 012 2v2a2 2 0 01-2 2v1a3 3 0 01-3 3h-2v1a2 2 0 01-4 0v-1H8a3 3 0 01-3-3v-1a2 2 0 01-2-2v-2a2 2 0 012-2V8a3 3 0 013-3h2V4a2 2 0 012-2zM9 9a1 1 0 00-1 1v4a1 1 0 002 0v-4a1 1 0 00-1-1zm6 0a1 1 0 00-1 1v4a1 1 0 002 0v-4a1 1 0 00-1-1zm-3 0a1 1 0 00-1 1v4a1 1 0 002 0v-4a1 1 0 00-1-1z",
+                vb: "0 0 24 24"
+            },
+            "firebase": {
+                c: "#ffca28",
+                p: "M3.89 15.67L6.255.461A.542.542 0 017.27.288l2.543 4.771zm16.794 3.692l-2.25-14a.54.54 0 00-.919-.295L3.316 19.365l7.856 4.427a1.621 1.621 0 001.588 0zM14.3 7.147l-1.82-3.482a.542.542 0 00-.96 0L3.53 17.984z",
+                vb: "0 0 24 24"
+            },
+            "figma": {
+                c: "#F24E1E",
+                p: "M14 95.7924C14 42.8877 56.8878 0 109.793 0H274.161C327.066 0 369.954 42.8877 369.954 95.7924C369.954 129.292 352.758 158.776 326.711 175.897C352.758 193.019 369.954 222.502 369.954 256.002C369.954 308.907 327.066 351.795 274.161 351.795H272.081C247.279 351.795 224.678 342.369 207.666 326.904V415.167C207.666 468.777 163.657 512 110.309 512C57.5361 512 14 469.243 14 416.207C14 382.709 31.1945 353.227 57.2392 336.105C31.1945 318.983 14 289.5 14 256.002C14 222.502 31.196 193.019 57.2425 175.897C31.196 158.776 14 129.292 14 95.7924ZM176.288 191.587H109.793C74.2172 191.587 45.3778 220.427 45.3778 256.002C45.3778 291.44 73.9948 320.194 109.381 320.416C109.518 320.415 109.655 320.415 109.793 320.415H176.288V191.587ZM207.666 256.002C207.666 291.577 236.505 320.417 272.081 320.417H274.161C309.737 320.417 338.576 291.577 338.576 256.002C338.576 220.427 309.737 191.587 274.161 191.587H272.081C236.505 191.587 207.666 220.427 207.666 256.002ZM109.793 351.795C109.655 351.795 109.518 351.794 109.381 351.794C73.9948 352.015 45.3778 380.769 45.3778 416.207C45.3778 451.652 74.6025 480.622 110.309 480.622C146.591 480.622 176.288 451.186 176.288 415.167V351.795H109.793ZM109.793 31.3778C74.2172 31.3778 45.3778 60.2173 45.3778 95.7924C45.3778 131.368 74.2172 160.207 109.793 160.207H176.288V31.3778H109.793ZM207.666 160.207H274.161C309.737 160.207 338.576 131.368 338.576 95.7924C338.576 60.2173 309.737 31.3778 274.161 31.3778H207.666V160.207Z",
+                vb: "0 0 384 512"
+            },
+        };
+        function projIcon(icon) {
+            if (typeof icon === 'string' && (icon.startsWith('data:') || icon.startsWith('http') || icon.startsWith('./') || icon.startsWith('assets/'))) {
+                return `<img src="${esc(icon)}" alt="" class="proj-logo-img">`;
+            }
+            return esc(icon);
+        }
+        // Brand SVGs not bundled in TECH: loaded from Simple Icons when connected.
+        // Network errors gracefully fall back to an offline icon.
+        const BRAND_LOGOS = {
+            'openai': ['openai', '#412991', 'AI'],
+            'langchain': ['langchain', '#1C3C3C', 'LC'],
+            'langgraph': ['langgraph', '#1C3C3C', 'LG'],
+            'fastapi': ['fastapi', '#009688', 'FA'],
+            'supabase': ['supabase', '#3ECF8E', 'SB'],
+            'pandas': ['pandas', '#150458', 'PD'],
+            // Extended coverage for logos shown in project cards / modal chips.
+            'numpy': ['numpy', '#013243', 'NP'],
+            'django': ['django', '#092E20', 'DJ'],
+            'mariadb': ['mariadb', '#003545', 'DB'],
+            'arduino': ['arduino', '#00878F', 'AR'],
+            'konlpy': ['python', '#3776AB', 'Ko'],
+            'kiwi': ['python', '#3776AB', 'Ki'],
+            'gensim': ['python', '#3776AB', 'GS'],
+            'figma': ['figma', '#F24E1E', 'FG']
+        };
+        // Decorative offline substitutes used only when a brand logo cannot be fetched.
+        const BRAND_FALLBACKS = {"openai":{"vb":"0 0 512 512","p":"M184 0c30.9 0 56 25.1 56 56l0 400c0 30.9-25.1 56-56 56c-28.9 0-52.7-21.9-55.7-50.1c-5.2 1.4-10.7 2.1-16.3 2.1c-35.3 0-64-28.7-64-64c0-7.4 1.3-14.6 3.6-21.2C21.4 367.4 0 338.2 0 304c0-31.9 18.7-59.5 45.8-72.3C37.1 220.8 32 207 32 192c0-30.7 21.6-56.3 50.4-62.6C80.8 123.9 80 118 80 112c0-29.9 20.6-55.1 48.3-62.1C131.3 21.9 155.1 0 184 0zM328 0c28.9 0 52.6 21.9 55.7 49.9c27.8 7 48.3 32.1 48.3 62.1c0 6-.8 11.9-2.4 17.4c28.8 6.2 50.4 31.9 50.4 62.6c0 15-5.1 28.8-13.8 39.7C493.3 244.5 512 272.1 512 304c0 34.2-21.4 63.4-51.6 74.8c2.3 6.6 3.6 13.8 3.6 21.2c0 35.3-28.7 64-64 64c-5.6 0-11.1-.7-16.3-2.1c-3 28.2-26.8 50.1-55.7 50.1c-30.9 0-56-25.1-56-56l0-400c0-30.9 25.1-56 56-56z"},"langchain":{"vb":"0 0 640 512","p":"M579.8 267.7c56.5-56.5 56.5-148 0-204.5c-50-50-128.8-56.5-186.3-15.4l-1.6 1.1c-14.4 10.3-17.7 30.3-7.4 44.6s30.3 17.7 44.6 7.4l1.6-1.1c32.1-22.9 76-19.3 103.8 8.6c31.5 31.5 31.5 82.5 0 114L422.3 334.8c-31.5 31.5-82.5 31.5-114 0c-27.9-27.9-31.5-71.8-8.6-103.8l1.1-1.6c10.3-14.4 6.9-34.4-7.4-44.6s-34.4-6.9-44.6 7.4l-1.1 1.6C206.5 251.2 213 330 263 380c56.5 56.5 148 56.5 204.5 0L579.8 267.7zM60.2 244.3c-56.5 56.5-56.5 148 0 204.5c50 50 128.8 56.5 186.3 15.4l1.6-1.1c14.4-10.3 17.7-30.3 7.4-44.6s-30.3-17.7-44.6-7.4l-1.6 1.1c-32.1 22.9-76 19.3-103.8-8.6C74 372 74 321 105.5 289.5L217.7 177.2c31.5-31.5 82.5-31.5 114 0c27.9 27.9 31.5 71.8 8.6 103.9l-1.1 1.6c-10.3 14.4-6.9 34.4 7.4 44.6s34.4 6.9 44.6-7.4l1.1-1.6C433.5 260.8 427 182 377 132c-56.5-56.5-148-56.5-204.5 0L60.2 244.3z"},"langgraph":{"vb":"0 0 576 512","p":"M0 80C0 53.5 21.5 32 48 32l96 0c26.5 0 48 21.5 48 48l0 16 192 0 0-16c0-26.5 21.5-48 48-48l96 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-96 0c-26.5 0-48-21.5-48-48l0-16-192 0 0 16c0 1.7-.1 3.4-.3 5L272 288l96 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-96 0c-26.5 0-48-21.5-48-48l0-96c0-1.7 .1-3.4 .3-5L144 224l-96 0c-26.5 0-48-21.5-48-48L0 80z"},"fastapi":{"vb":"0 0 384 512","p":"M0 256L28.5 28c2-16 15.6-28 31.8-28H228.9c15 0 27.1 12.1 27.1 27.1c0 3.2-.6 6.5-1.7 9.5L208 160H347.3c20.2 0 36.7 16.4 36.7 36.7c0 7.4-2.2 14.6-6.4 20.7l-192.2 281c-5.9 8.6-15.6 13.7-25.9 13.7h-2.9c-15.7 0-28.5-12.8-28.5-28.5c0-2.3 .3-4.6 .9-6.9L176 288H32c-17.7 0-32-14.3-32-32z"},"supabase":{"vb":"0 0 448 512","p":"M349.4 44.6c5.9-13.7 1.5-29.7-10.6-38.5s-28.6-8-39.9 1.8l-256 224c-10 8.8-13.6 22.9-8.9 35.3S50.7 288 64 288l111.5 0L98.6 467.4c-5.9 13.7-1.5 29.7 10.6 38.5s28.6 8 39.9-1.8l256-224c10-8.8 13.6-22.9 8.9-35.3s-16.6-20.7-30-20.7l-111.5 0L349.4 44.6z"},"pandas":{"vb":"0 0 448 512","p":"M160 80c0-26.5 21.5-48 48-48l32 0c26.5 0 48 21.5 48 48l0 352c0 26.5-21.5 48-48 48l-32 0c-26.5 0-48-21.5-48-48l0-352zM0 272c0-26.5 21.5-48 48-48l32 0c26.5 0 48 21.5 48 48l0 160c0 26.5-21.5 48-48 48l-32 0c-26.5 0-48-21.5-48-48L0 272zM368 96l32 0c26.5 0 48 21.5 48 48l0 288c0 26.5-21.5 48-48 48l-32 0c-26.5 0-48-21.5-48-48l0-288c0-26.5 21.5-48 48-48z"},"numpy":{"vb":"0 0 512 512","p":"M32 32c17.7 0 32 14.3 32 32l0 336c0 8.8 7.2 16 16 16l400 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L80 480c-44.2 0-80-35.8-80-80L0 64C0 46.3 14.3 32 32 32zM160 224c17.7 0 32 14.3 32 32l0 64c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32zm128-64l0 160c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-160c0-17.7 14.3-32 32-32s32 14.3 32 32zm64 32c17.7 0 32 14.3 32 32l0 96c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-96c0-17.7 14.3-32 32-32zM480 96l0 224c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-224c0-17.7 14.3-32 32-32s32 14.3 32 32z"},"django":{"vb":"0 0 448 512","p":"M80 104a24 24 0 1 0 0-48 24 24 0 1 0 0 48zm80-24c0 32.8-19.7 61-48 73.3l0 87.8c18.8-10.9 40.7-17.1 64-17.1l96 0c35.3 0 64-28.7 64-64l0-6.7C307.7 141 288 112.8 288 80c0-44.2 35.8-80 80-80s80 35.8 80 80c0 32.8-19.7 61-48 73.3l0 6.7c0 70.7-57.3 128-128 128l-96 0c-35.3 0-64 28.7-64 64l0 6.7c28.3 12.3 48 40.5 48 73.3c0 44.2-35.8 80-80 80s-80-35.8-80-80c0-32.8 19.7-61 48-73.3l0-6.7 0-198.7C19.7 141 0 112.8 0 80C0 35.8 35.8 0 80 0s80 35.8 80 80zm232 0a24 24 0 1 0 -48 0 24 24 0 1 0 48 0zM80 456a24 24 0 1 0 0-48 24 24 0 1 0 0 48z"},"mariadb":{"vb":"0 0 448 512","p":"M448 80l0 48c0 44.2-100.3 80-224 80S0 172.2 0 128L0 80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6L448 288c0 44.2-100.3 80-224 80S0 332.2 0 288L0 186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6l0 85.9c0 44.2-100.3 80-224 80S0 476.2 0 432l0-85.9z"},"arduino":{"vb":"0 0 512 512","p":"M176 24c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40c-35.3 0-64 28.7-64 64l-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0 0 56-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0 0 56-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0c0 35.3 28.7 64 64 64l0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40 56 0 0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40 56 0 0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40c35.3 0 64-28.7 64-64l40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0 0-56 40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0 0-56 40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0c0-35.3-28.7-64-64-64l0-40c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40-56 0 0-40c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40-56 0 0-40zM160 128l192 0c17.7 0 32 14.3 32 32l0 192c0 17.7-14.3 32-32 32l-192 0c-17.7 0-32-14.3-32-32l0-192c0-17.7 14.3-32 32-32zm192 32l-192 0 0 192 192 0 0-192z"},"konlpy":{"vb":"0 0 640 512","p":"M0 128C0 92.7 28.7 64 64 64l192 0 48 0 16 0 256 0c35.3 0 64 28.7 64 64l0 256c0 35.3-28.7 64-64 64l-256 0-16 0-48 0L64 448c-35.3 0-64-28.7-64-64L0 128zm320 0l0 256 256 0 0-256-256 0zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1 73.6 0 8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276l-38 0 19-42.8zM448 164c11 0 20 9 20 20l0 4 44 0 16 0c11 0 20 9 20 20s-9 20-20 20l-2 0-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45L448 228l-72 0c-11 0-20-9-20-20s9-20 20-20l52 0 0-4c0-11 9-20 20-20z"},"kiwi":{"vb":"0 0 640 512","p":"M0 128C0 92.7 28.7 64 64 64l192 0 48 0 16 0 256 0c35.3 0 64 28.7 64 64l0 256c0 35.3-28.7 64-64 64l-256 0-16 0-48 0L64 448c-35.3 0-64-28.7-64-64L0 128zm320 0l0 256 256 0 0-256-256 0zM178.3 175.9c-3.2-7.2-10.4-11.9-18.3-11.9s-15.1 4.7-18.3 11.9l-64 144c-4.5 10.1 .1 21.9 10.2 26.4s21.9-.1 26.4-10.2l8.9-20.1 73.6 0 8.9 20.1c4.5 10.1 16.3 14.6 26.4 10.2s14.6-16.3 10.2-26.4l-64-144zM160 233.2L179 276l-38 0 19-42.8zM448 164c11 0 20 9 20 20l0 4 44 0 16 0c11 0 20 9 20 20s-9 20-20 20l-2 0-1.6 4.5c-8.9 24.4-22.4 46.6-39.6 65.4c.9 .6 1.8 1.1 2.7 1.6l18.9 11.3c9.5 5.7 12.5 18 6.9 27.4s-18 12.5-27.4 6.9l-18.9-11.3c-4.5-2.7-8.8-5.5-13.1-8.5c-10.6 7.5-21.9 14-34 19.4l-3.6 1.6c-10.1 4.5-21.9-.1-26.4-10.2s.1-21.9 10.2-26.4l3.6-1.6c6.4-2.9 12.6-6.1 18.5-9.8l-12.2-12.2c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0l14.6 14.6 .5 .5c12.4-13.1 22.5-28.3 29.8-45L448 228l-72 0c-11 0-20-9-20-20s9-20 20-20l52 0 0-4c0-11 9-20 20-20z"},"gensim":{"vb":"0 0 512 512","p":"M184 0c30.9 0 56 25.1 56 56l0 400c0 30.9-25.1 56-56 56c-28.9 0-52.7-21.9-55.7-50.1c-5.2 1.4-10.7 2.1-16.3 2.1c-35.3 0-64-28.7-64-64c0-7.4 1.3-14.6 3.6-21.2C21.4 367.4 0 338.2 0 304c0-31.9 18.7-59.5 45.8-72.3C37.1 220.8 32 207 32 192c0-30.7 21.6-56.3 50.4-62.6C80.8 123.9 80 118 80 112c0-29.9 20.6-55.1 48.3-62.1C131.3 21.9 155.1 0 184 0zM328 0c28.9 0 52.6 21.9 55.7 49.9c27.8 7 48.3 32.1 48.3 62.1c0 6-.8 11.9-2.4 17.4c28.8 6.2 50.4 31.9 50.4 62.6c0 15-5.1 28.8-13.8 39.7C493.3 244.5 512 272.1 512 304c0 34.2-21.4 63.4-51.6 74.8c2.3 6.6 3.6 13.8 3.6 21.2c0 35.3-28.7 64-64 64c-5.6 0-11.1-.7-16.3-2.1c-3 28.2-26.8 50.1-55.7 50.1c-30.9 0-56-25.1-56-56l0-400c0-30.9 25.1-56 56-56z"}};
+        function techIcon(name, size) {
+            const key = String(name).toLowerCase().trim();
+            const t = TECH[key];
+            const s = size || 24;
+            if (key === 'rag') {
+                // RAG (Retrieval-Augmented Generation) is a method rather than a brand;
+                // use an inline, offline-safe retrieval + knowledge icon.
+                return `<svg viewBox="0 0 64 64" width="${s}" height="${s}" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="7" y="12" width="27" height="35" rx="5" fill="#FCEBE5" stroke="#E8562D" stroke-width="2.7"/>
+                    <path d="M14 22h13M14 29h13M14 36h8" stroke="#E8562D" stroke-width="2.7" stroke-linecap="round"/>
+                    <path d="M35 29h8" stroke="#6B7280" stroke-width="2.7" stroke-linecap="round"/>
+                    <circle cx="49" cy="29" r="8" fill="#FFF6EF" stroke="#E8562D" stroke-width="2.7"/>
+                    <path d="M49 22v14M42 29h14" stroke="#E8562D" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M43 44l-3 6 6-2" stroke="#E8562D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>`;
+            }
+            if (t) {
+                if (t.grad) {
+                    const gid = 'g' + key.replace(/[^a-z0-9]/g, '');
+                    const stops = t.grad.map( (c, i) => `<stop offset="${Math.round(i / (t.grad.length - 1) * 100)}%" stop-color="${c}"/>`).join('');
+                    return `<svg viewBox="${t.vb}" width="${s}" height="${s}" aria-hidden="true"><defs><linearGradient id="${gid}" x1="0" y1="1" x2="1" y2="0">${stops}</linearGradient></defs><path fill="url(#${gid})" d="${t.p}"/></svg>`;
+                }
+                return `<svg viewBox="${t.vb}" width="${s}" height="${s}" fill="${t.c}" aria-hidden="true"><path d="${t.p}"/></svg>`;
+            }
+            const brand = BRAND_LOGOS[key];
+            if (brand) {
+                const [slug, color, fallback] = brand;
+                const url = `https://cdn.simpleicons.org/${encodeURIComponent(slug)}/${color.slice(1)}`;
+                // The image and its offline fallback stay within the original icon container.
+                return `<span style="display:inline-flex;position:relative;width:${s}px;height:${s}px">
+                    <img class="brand-logo" src="${url}" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                    <span class="brand-logo-fallback" style="display:none;background:${color}10;color:${color};font-size:${Math.round(s*.34)}px">${BRAND_FALLBACKS[key] ? `<svg width="${Math.round(s*.72)}" height="${Math.round(s*.72)}" viewBox="${BRAND_FALLBACKS[key].vb}" fill="currentColor" aria-hidden="true"><path d="${BRAND_FALLBACKS[key].p}"></path></svg>` : esc(fallback)}</span>
+                </span>`;
+            }
+            const init = name.replace(/[^A-Za-z0-9가-힣]/g, '').slice(0, 2) || '·';
+            return `<span class="ic-fallback" style="width:${s}px;height:${s}px;font-size:${Math.round(s * 0.42)}px">${esc(init)}</span>`;
+        }
+
+        async function loadData() {
+            return JSON.parse(document.getElementById('portfolio-data').textContent);
+        }
+
+        function render(d) {
+            // hero
+            const p = d.profile;
+            const [l1,l2,l3] = p.heroLines;
+            document.getElementById('heroTitle').innerHTML = `${esc(l1)}<br>${esc(l2)}<br><span class="accent">${esc((l3 || '').replace('입니다.', ''))}</span>입니다.`;
+            document.getElementById('heroSub').innerHTML = p.heroSub.map(esc).join('<br>');
+            document.getElementById('heroSocials').innerHTML = `${p.github ? `<a href="${esc(p.github)}" target="_blank" rel="noopener" aria-label="GitHub">${ICONS.github}</a>` : ''}
+     ${p.linkedin ? `<a href="${esc(p.linkedin)}" target="_blank" rel="noopener" aria-label="LinkedIn">${ICONS.linkedin}</a>` : ''}
+     <a href="mailto:${esc(p.email)}" aria-label="Email">${ICONS.email}</a>`;
+
+            // competencies
+            document.getElementById('compEyebrow').textContent = d.competencies.eyebrow;
+            document.getElementById('compTitle').textContent = d.competencies.title;
+            document.getElementById('compGrid').innerHTML = d.competencies.items.map(c => `
+    <div class="comp-card reveal">
+      <div class="thumb ${c.theme === 'dark' ? 'dark' : ''}">${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.title)}" loading="lazy">` : '[이미지 자리]'}</div>
+      <h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p>
+    </div>`).join('');
+
+            // tech
+            const cats = [['all', 'All'], ['ai', 'AI · Agent'], ['backend', 'Backend'], ['database', 'Data · DB'], ['infra', 'Infra · Tools']];
+            const fWrap = document.getElementById('techFilters');
+            fWrap.innerHTML = cats.map( ([v,l], i) => `<button data-cat="${v}" class="${i === 0 ? 'on' : ''}">${l}</button>`).join('');
+            const tGrid = document.getElementById('techGrid');
+            // render all cards once, keep them in DOM
+            tGrid.innerHTML = d.tech.map(t => `<div class="tech-card" data-cat="${esc(t.cat)}"><div class="ic">${techIcon(t.name, 34)}</div><span>${esc(t.name)}</span></div>`).join('');
+            const applyFilter = cat => {
+                tGrid.querySelectorAll('.tech-card').forEach(card => {
+                    const active = (cat === 'all' || card.dataset.cat === cat);
+                    card.classList.toggle('dimmed', !active);
+                    card.classList.toggle('active-pick', cat !== 'all' && active);
+                }
+                );
+            }
+            ;
+            applyFilter('all');
+            fWrap.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+                fWrap.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+                b.classList.add('on');
+                applyFilter(b.dataset.cat);
+            }
+            ));
+
+            // Career and experience share the existing timeline design.
+            const timelineMarkup = entries => (entries || []).map(e => `
+    <div class="tl-item reveal">
+      <div class="tl-head"><span class="tl-date">${esc(e.date)}</span><span class="tl-org">${esc(e.org)}</span></div>
+      <p class="tl-role">${esc(e.role)}</p>
+      <p class="tl-desc">${esc(e.desc)}</p>
+      <ul class="tl-list">${(e.points || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    </div>`).join('');
+            document.getElementById('careerTimeline').innerHTML = timelineMarkup(d.career);
+            document.getElementById('expTimeline').innerHTML = timelineMarkup(d.experience);
+
+            // projects
+            document.getElementById('projGrid').innerHTML = d.projects.map( (pr, i) => {
+                const shown = (pr.stackFull || []).slice(0, 5);
+                const hidden = (pr.stackFull || []).length - shown.length;
+                const chips = shown.map(s => `<span class="chip" title="${esc(s)}">${techIcon(s, 20)}</span>`).join('');
+                const more = hidden > 0 ? `<span class="more">+${hidden}</span>` : '';
+                const badge = pr.awardCount ? (['LG 홈카페 무드온', 'ThinCook'].includes(pr.title) ? `<a class="proj-badge award-jump" href="${pr.title === 'ThinCook' ? '#award-thincook' : '#award-lg-moodon'}" aria-label="${esc(pr.title)} 우수상 수상 내역으로 이동">🏆 우수상 ↗</a>` : `<span class="proj-badge">🏆 ${pr.awardCount}</span>`) : '';
+                return `<div class="proj-card reveal" data-idx="${i}">
+      <div class="proj-top"><div class="proj-icon">${projIcon(pr.icon)}</div>${badge}</div>
+      <h3>${esc(pr.title)}</h3><p class="tagline">${esc(pr.tagline)}</p>
+      <p class="body">${esc(pr.cardBody)}</p>
+      <div class="proj-stack">${chips}${more}</div></div>`;
+            }
+            ).join('');
+            document.querySelectorAll('.proj-card').forEach(card => card.addEventListener('click', e => {
+                if (e.target.closest('[data-award-jump], .award-jump')) return;
+                openModal(d.projects[+card.dataset.idx]);
+            }));
+            document.querySelectorAll('.proj-card .award-jump').forEach(a => a.addEventListener('click', e => {
+                e.preventDefault(); e.stopPropagation(); jumpToAward(a.getAttribute('href').slice(1));
+            }));
+
+            // awards (hide section header if empty)
+            const awardsBlock = document.querySelector('#awards .subhead');
+            if (!d.awards || !d.awards.length) {
+                awardsBlock.style.display = 'none';
+                document.getElementById('awardTimeline').style.display = 'none';
+            }
+            document.getElementById('awardTimeline').innerHTML = (d.awards || []).map(a => `
+    <div class="tl-item reveal"${a.anchor ? ` id="${esc(a.anchor)}"` : ''}>
+      <div class="tl-head"><span class="tl-date">${esc(a.date)}</span><span class="tl-org">${esc(a.name)}</span><span class="tl-date">${esc(a.grade)}</span></div>
+      ${a.topic ? `<p class="award-topic">${esc(a.topic)}</p>` : ''}
+      <p class="tl-desc">${esc(a.desc)}</p>
+    </div>`).join('');
+
+            // certificates
+            document.getElementById('certTimeline').innerHTML = d.certificates.map(c => `
+    <div class="cert-item reveal">
+      <div class="cert-head"><span class="cert-date">${esc(c.date)}</span><span class="cert-name">${esc(c.name)}</span></div>
+      <p class="cert-org">${esc(c.org)}</p>
+    </div>`).join('');
+
+            // education
+            document.getElementById('eduList').innerHTML = d.education.map(e => `
+    <div class="edu-row reveal">
+      <div class="edu-when"><span class="date">${esc(e.date)}</span><span class="tag">${esc(e.status || '')}</span></div>
+      <div class="edu-body"><h3>${esc(e.school)}</h3><p class="major">${esc(e.major)}</p>
+        <ul>${e.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    </div>`).join('');
+
+            // contact
+            document.getElementById('contactMethods').innerHTML = `
+    <div class="cm"><span class="cm-ic">${ICONS.email}</span><a href="mailto:${esc(p.email)}" style="color:inherit;text-decoration:none">${esc(p.email)}</a></div>
+    ${p.phone ? `<div class="cm"><span class="cm-ic">${ICONS.phone}</span>${esc(p.phone)}</div>` : ''}`;
+            document.getElementById('contactSocials').innerHTML = `
+    ${p.github ? `<a href="${esc(p.github)}" target="_blank" rel="noopener" aria-label="GitHub">${ICONS.github}</a>` : ''}
+    ${p.linkedin ? `<a href="${esc(p.linkedin)}" target="_blank" rel="noopener" aria-label="LinkedIn">${ICONS.linkedin}</a>` : ''}`;
+            document.getElementById('copyright').textContent = `© 2026 ${p.name}. All rights reserved.`;
+
+            // reveal + nav
+            const io = new IntersectionObserver(en => en.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('in');
+                    io.unobserve(e.target)
+                }
+            }
+            ),{
+                threshold: .12
+            });
+            document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+            const navLinks = [...document.querySelectorAll('#nav a')];
+            const secs = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+            const onScroll = () => {
+                let idx = -1;
+                secs.forEach( (s, i) => {
+                    if (s && s.getBoundingClientRect().top <= 180)
+                        idx = i
+                }
+                );
+                navLinks.forEach(a => a.classList.remove('active'));
+                if (idx >= 0)
+                    navLinks[idx].classList.add('active');
+            }
+            ;
+            window.addEventListener('scroll', onScroll, {
+                passive: true
+            });
+            onScroll();
+        }
+
+        // ---- MODAL ----
+        const overlay = document.getElementById('modalOverlay');
+        const modalBody = document.getElementById('modalBody');
+        function openModal(pr) {
+            const meta = `
+    <div class="m-meta">
+      <div><div class="label">기간</div><div class="val">${esc(pr.period)}</div></div>
+      <div><div class="label">역할</div><div class="val">${esc(pr.position)}</div></div>
+      <div><div class="label">참여인원</div><div class="val">${esc(pr.members)}</div></div>
+    </div>`;
+            const links = `${pr.links && pr.links.demo ? `<a class="m-link" href="${esc(pr.links.demo)}" target="_blank" rel="noopener" aria-label="데모">${ICONS.ext}</a>` : ''}${pr.links && pr.links.github ? `<a class="m-link" href="${esc(pr.links.github)}" target="_blank" rel="noopener" aria-label="GitHub">${ICONS.github}</a>` : ''}`;
+            const stack = `<div class="m-block-label">기술 스택</div><div class="m-stack">${pr.stackFull.map(s => `<span class="chip" title="${esc(s)}">${techIcon(s, 26)}<em>${esc(s)}</em></span>`).join('')}</div>`;
+            const myRole = pr.myRole && pr.myRole.length ? `<div class="m-block-label">담당 역할</div><ul class="m-role">${pr.myRole.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : '';
+            const overview = pr.overview && pr.overview.length ? `<div class="m-section-title">프로젝트 개요</div><div class="m-overview">${pr.title === '대학생 직무탐색 AI Agent' ? `<ul class="m-overview-list">${pr.overview.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : pr.overview.map(x => `<p>${esc(x)}</p>`).join('')}</div>` : '';
+            const details = pr.details && pr.details.length ? `<div class="m-section-title">상세 내용</div><ol class="m-details">${pr.details.map(dt => `<li class="m-detail"><span class="num"></span><div><h4>${esc(dt.heading)}</h4><ul>${dt.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul></div></li>`).join('')}</ol>` : '';
+            const arch = `<div class="m-arch">${pr.architectureImage ? `<div class="m-section-title" style="font-size:20px">아키텍처</div><img src="${esc(pr.architectureImage)}" alt="${esc(pr.title)} 아키텍처 다이어그램" class="arch-zoomable" loading="lazy">` : ''}</div>`;
+            const awardAnchor = pr.title === 'ThinCook' ? 'award-thincook' : (pr.title === 'LG 홈카페 무드온' ? 'award-lg-moodon' : '');
+            const awards = pr.awards && pr.awards.length ? `<div class="m-divider"></div><div class="m-awards-title">${ICONS.ribbon} AWARDS</div><ul class="m-awards">${pr.awards.map(a => `<li>${awardAnchor ? `<a href="#${awardAnchor}" class="award-detail-link" data-award-jump title="수상 경력으로 이동">${esc(a)} ↗</a>` : esc(a)}</li>`).join('')}</ul>` : '';
+
+            modalBody.innerHTML = `
+    <div class="m-icon">${projIcon(pr.icon)}</div>
+    <div class="m-titlerow"><h2 class="m-title" id="mTitle">${esc(pr.title)}</h2></div>
+    <div class="m-taglinerow"><span class="m-tagline">${esc(pr.tagline)}</span>${links}</div>
+    ${meta}
+    <div class="m-block-label">프로젝트 요약</div><p class="m-summary">${esc(pr.summary).replace(/\n\n/g, '<span class="m-tight-break" aria-hidden="true"></span>').replace(/\n/g, '<br>')}</p>
+    ${myRole}
+    ${stack}
+    <div class="m-divider"></div>
+    ${overview}${details}${arch}${awards}`;
+            overlay.classList.add('open');
+            document.body.classList.add('locked');
+            document.getElementById('modalClose').focus();
+        }
+        function closeModal() {
+            overlay.classList.remove('open');
+            document.body.classList.remove('locked');
+            modalBody.scrollTop = 0;
+            overlay.querySelector('.modal').scrollTop = 0;
+        }
+        document.getElementById('modalClose').addEventListener('click', closeModal);
+        function jumpToAward(anchor = 'award-lg-moodon') {
+            if (overlay.classList.contains('open')) closeModal();
+            const target = document.getElementById(anchor);
+            if (!target) return;
+            history.replaceState(null, '', '#' + anchor);
+            requestAnimationFrame(() => target.scrollIntoView({behavior:'smooth', block:'center'}));
+        }
+        modalBody.addEventListener('click', e => {
+            const a = e.target.closest('a[data-award-jump]');
+            if (a) { e.preventDefault(); jumpToAward(a.getAttribute('href').slice(1)); }
+        });
+
+        // architecture lightbox
+        const archLb = document.getElementById('archLightbox');
+        const archLbImg = document.getElementById('archLightboxImg');
+        document.getElementById('modalBody').addEventListener('click', e => {
+            const img = e.target.closest('.arch-zoomable');
+            if (img) {
+                archLbImg.src = img.src;
+                archLb.classList.add('open');
+            }
+        }
+        );
+        archLb.addEventListener('click', () => {
+            archLb.classList.remove('open');
+            archLbImg.src = '';
+        }
+        );
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && archLb.classList.contains('open')) {
+                archLb.classList.remove('open');
+                archLbImg.src = '';
+            }
+        }
+        );
+        overlay.addEventListener('click', e => {
+            if (e.target === overlay)
+                closeModal();
+        }
+        );
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && overlay.classList.contains('open'))
+                closeModal();
+        }
+        );
+
+        loadData().then(render);
+    </script>
+</body>
+</html>
